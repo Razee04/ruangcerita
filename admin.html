@@ -8,7 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <!-- EmailJS SDK untuk pengiriman email otomatis dari client-side -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <style>
         .adm-section { padding: 64px 0 96px; }
@@ -19,6 +18,7 @@
         .order-list { display: grid; gap: 18px; }
         .order-card { padding: 26px; border: 1px solid var(--line); background: var(--white); display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
         .status-pill { display: inline-block; padding: 5px 11px; border-radius: 3px; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+        .status-MENUNGGU_DP { background: #fff3cd; color: #7a5a00; }
         .status-PROSES_EDIT { background: #edf0e9; color: var(--green); }
         .status-TAGIH_PELUNASAN { background: #fbeae0; color: #a84b1d; }
         .status-LUNAS_TERKIRIM { background: var(--green); color: #fff; }
@@ -52,10 +52,10 @@
     <main class="container adm-section">
         <div class="adm-top">
             <div>
-                <span class="eyebrow">Panel Tim Fotografer</span>
-                <h1 class="section-title">Kelola Pesanan &amp; Pelunasan</h1>
+                <span class="eyebrow">Panel Admin Fotografer (kimchioo044@gmail.com)</span>
+                <h1 class="section-title">Kelola Pesanan, Deal WA &amp; Pelunasan</h1>
                 <p class="section-intro">
-                    Perbarui status editing, kirim tagihan sisa 50% ke email pembeli, dan kirim kode klaim galeri setelah pembayaran lunas.
+                    Verifikasi DP masuk &amp; kirim WA konfirmasi deal, perbarui proses editing, tagih sisa 50%, lalu kirim kode klaim galeri ke email pembeli.
                 </p>
             </div>
             <button type="button" class="button button--outline" id="btn-seed-demo">
@@ -63,43 +63,51 @@
             </button>
         </div>
 
-        <!-- Pengaturan Opsional EmailJS agar kirim email otomatis tanpa buka app email -->
-        <details class="adm-config">
-            <summary>Pengaturan Kirim Email Otomatis (EmailJS) — Opsional (Default otomatis buka draf Email)</summary>
-            <p style="font-size:.82rem; color:var(--muted); margin:10px 0 0;">
-                Jika ingin email terkirim langsung di latar belakang saat tombol diklik, isi kunci akun gratis dari <strong>emailjs.com</strong> (dengan variabel template: <code>{{to_email}}</code>, <code>{{to_name}}</code>, <code>{{subject}}</code>, <code>{{message}}</code>). Jika dikosongkan, sistem tetap mengirim lewat aplikasi Email bawaan.
+        <!-- Pengaturan EmailJS (Terhubung ke kimchioo044@gmail.com) -->
+        <details class="adm-config" open>
+            <summary>Pengaturan Kirim Email Otomatis via EmailJS (Pengirim: kimchioo044@gmail.com)</summary>
+            <p style="font-size:.82rem; color:var(--muted); margin:10px 0 0; line-height:1.6;">
+                Daftar gratis di <strong>emailjs.com</strong> menggunakan <strong>kimchioo044@gmail.com</strong>, hubungkan Gmail di menu <em>Email Services</em>, buat template dengan variabel <code>{{to_email}}</code>, <code>{{to_name}}</code>, <code>{{subject}}</code>, <code>{{message}}</code>, lalu isi 3 kode di bawah ini agar email terkirim otomatis tanpa perlu klik Send manual:
             </p>
             <div class="adm-config-grid">
                 <div class="field">
                     <label for="ejs-public">Public Key</label>
-                    <input type="text" id="ejs-public" placeholder="Contoh: user_abc123XYZ">
+                    <input type="text" id="ejs-public" placeholder="MStBr23Yk6LkGslS2">
                 </div>
                 <div class="field">
                     <label for="ejs-service">Service ID</label>
-                    <input type="text" id="ejs-service" placeholder="Contoh: service_ruangcerita">
+                    <input type="text" id="ejs-service" placeholder="Mservice_gsi0gba">
                 </div>
                 <div class="field">
                     <label for="ejs-template">Template ID</label>
-                    <input type="text" id="ejs-template" placeholder="Contoh: template_notifikasi">
+                    <input type="text" id="ejs-template" placeholder="template_ka0jm8l">
                 </div>
             </div>
-            <button type="button" class="button btn-sm" id="btn-save-ejs" style="max-width:220px;">Simpan Konfigurasi Email</button>
+            <button type="button" class="button btn-sm" id="btn-save-ejs" style="max-width:240px;">Simpan Konfigurasi EmailJS</button>
         </details>
 
         <div class="order-list" id="order-list"></div>
     </main>
 
     <script>
+        const ADMIN_EMAIL = "kimchioo044@gmail.com";
         const STORAGE_BOOKINGS = "rc_booked_slots_v1";
         const STORAGE_EJS = "rc_emailjs_cfg";
         const GALERI_URL = window.location.origin + window.location.pathname.replace("admin.html", "galeri.html");
+
+        // Opsional: Tempel langsung kunci EmailJS di sini jika tidak ingin mengetik ulang saat deploy
+        const DEFAULT_EJS = {
+            publicKey: "",
+            serviceKey: "",
+            templateKey: ""
+        };
 
         const formatRp = (n) => "Rp" + Number(n || 0).toLocaleString("id-ID");
         const getOrders = () => JSON.parse(localStorage.getItem(STORAGE_BOOKINGS) || "[]");
         const saveOrders = (list) => localStorage.setItem(STORAGE_BOOKINGS, JSON.stringify(list));
 
-        // Load konfigurasi EmailJS jika ada
-        const savedCfg = JSON.parse(localStorage.getItem(STORAGE_EJS) || "{}");
+        // Load konfigurasi EmailJS
+        const savedCfg = JSON.parse(localStorage.getItem(STORAGE_EJS) || "null") || DEFAULT_EJS;
         if (savedCfg.publicKey) {
             document.getElementById("ejs-public").value = savedCfg.publicKey;
             document.getElementById("ejs-service").value = savedCfg.serviceKey || "";
@@ -115,29 +123,31 @@
             };
             localStorage.setItem(STORAGE_EJS, JSON.stringify(cfg));
             if (cfg.publicKey) emailjs.init(cfg.publicKey);
-            alert("Konfigurasi EmailJS berhasil disimpan.");
+            alert("Konfigurasi EmailJS berhasil disimpan!");
         });
 
-        // Fungsi kirim email (otomatis via EmailJS jika dikonfigurasi, atau buka mailto)
         async function kirimEmailNotifikasi(toEmail, toName, subject, bodyText) {
-            const cfg = JSON.parse(localStorage.getItem(STORAGE_EJS) || "{}");
+            const cfg = JSON.parse(localStorage.getItem(STORAGE_EJS) || "null") || DEFAULT_EJS;
             if (cfg.publicKey && cfg.serviceKey && cfg.templateKey) {
                 try {
                     await emailjs.send(cfg.serviceKey, cfg.templateKey, {
+                        from_email: ADMIN_EMAIL,
                         to_email: toEmail,
                         to_name: toName,
                         subject: subject,
                         message: bodyText
                     });
-                    alert(`Email otomatis berhasil terkirim ke ${toEmail}!`);
+                    alert(`Email otomatis dari ${ADMIN_EMAIL} berhasil terkirim ke ${toEmail}!`);
                     return;
                 } catch (err) {
-                    console.error("EmailJS gagal, beralih ke mailto:", err);
+                    console.error("EmailJS error:", err);
+                    alert("Gagal mengirim lewat EmailJS (periksa Service/Template ID). Membuka draf Gmail manual...");
                 }
+            } else {
+                alert("Kunci EmailJS belum diisi. Sistem akan membuka draf Gmail—silakan klik tombol Kirim/Send di Gmail.");
             }
-            // Fallback: langsung membuka draf email siap kirim
-            const mailtoLink = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-            window.open(mailtoLink, "_blank");
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+            window.open(gmailUrl, "_blank");
         }
 
         function formatWaNumber(wa) {
@@ -157,23 +167,36 @@
 
             container.innerHTML = "";
             list.slice().reverse().forEach((item) => {
-                const status = item.status || "PROSES_EDIT";
-                const sisa = item.sisa || (item.hargaTotal ? item.hargaTotal * 0.5 : 500000);
+                // Order baru otomatis masuk ke tahap verifikasi DP masuk & konfirmasi deal WA
+                const status = item.status || "MENUNGGU_DP";
+                const dp = item.dp || (item.hargaTotal ? item.hargaTotal * 0.5 : 500000);
+                const sisa = item.sisa || dp;
                 const statusLabel = {
-                    PROSES_EDIT: "DP 50% Diterima • Proses Editing",
+                    MENUNGGU_DP: "Order Baru • Verifikasi DP 50%",
+                    PROSES_EDIT: "Deal Confirmed • Proses Sesi & Editing",
                     TAGIH_PELUNASAN: "Menunggu Pelunasan Sisa 50%",
                     LUNAS_TERKIRIM: "Lunas • Kode Klaim Terkirim"
-                }[status];
+                }[status] || "Order Baru • Verifikasi DP 50%";
 
                 const card = document.createElement("article");
                 card.className = "order-card";
 
                 let actionHtml = "";
-                if (status === "PROSES_EDIT") {
+                if (status === "MENUNGGU_DP") {
                     actionHtml = `
-                        <h3>Tahap 1: Editing Selesai</h3>
+                        <h3>Tahap 1: Konfirmasi DP &amp; Deal Jadwal</h3>
                         <p style="font-size:.82rem; color:var(--muted); margin:0;">
-                            Klik tombol di bawah setelah foto selesai diedit untuk memperbarui status tagihan dan mengirim email <strong>"Bayar Sisa Pesanan Anda!"</strong> ke pembeli.
+                            Jika transfer DP <strong>${formatRp(dp)}</strong> sudah masuk, klik tombol di bawah untuk mengonfirmasi via WhatsApp bahwa kedua pihak sudah <strong>DEAL</strong> dan fotografer akan hadir tepat waktu.
+                        </p>
+                        <button type="button" class="button btn-sm" data-act="deal-dp" data-kode="${item.kode}">
+                            Terima DP &amp; Kirim WA Konfirmasi Deal ↗
+                        </button>
+                    `;
+                } else if (status === "PROSES_EDIT") {
+                    actionHtml = `
+                        <h3>Tahap 2: Selesai Edit &amp; Tagih Pelunasan</h3>
+                        <p style="font-size:.82rem; color:var(--muted); margin:0;">
+                            Jadwal sudah deal. Klik tombol di bawah setelah foto selesai diedit untuk mengirim email tagihan <strong>"Bayar Sisa Pesanan Anda!"</strong> sebesar <strong>${formatRp(sisa)}</strong>.
                         </p>
                         <button type="button" class="button btn-orange btn-sm" data-act="tagih" data-kode="${item.kode}">
                             Selesai Edit &amp; Kirim Email Tagihan Sisa ↗
@@ -181,9 +204,9 @@
                     `;
                 } else if (status === "TAGIH_PELUNASAN") {
                     actionHtml = `
-                        <h3>Tahap 2: Konfirmasi Pelunasan &amp; Kirim Kode</h3>
+                        <h3>Tahap 3: Pelunasan &amp; Kirim Kode Klaim</h3>
                         <p style="font-size:.82rem; color:var(--muted); margin:0;">
-                            Tagihan sisa <strong>${formatRp(sisa)}</strong> sudah dikirim ke email pembeli. Masukkan Kode &amp; Password galeri klien (dari <code>klien/</code>) setelah pembeli melunasi:
+                            Tagihan sisa <strong>${formatRp(sisa)}</strong> sudah dikirim ke email pembeli. Setelah pelunasan masuk, isi Kode &amp; Password galeri klien:
                         </p>
                         <div class="field" style="margin:0;">
                             <label>Kode Galeri Klien</label>
@@ -228,7 +251,7 @@
                             <span><strong>Paket:</strong> ${item.paket} (${item.durasi || "-"}) — ${item.kategori || "Sesi Foto"}</span>
                             <span><strong>Jadwal:</strong> ${item.tanggal} pukul ${item.jamLabel || item.jam} • ${item.lokasi || "Area Unpam"}</span>
                             <span><strong>Kontak:</strong> ${item.email || "-"} | WA: ${item.wa || "-"}</span>
-                            <span><strong>Pembayaran:</strong> DP 50% (${formatRp(item.dp || sisa)}) • Sisa Pelunasan: <strong>${formatRp(sisa)}</strong></span>
+                            <span><strong>Pembayaran:</strong> DP 50% (${formatRp(dp)}) • Sisa Pelunasan: <strong>${formatRp(sisa)}</strong></span>
                         </div>
                     </div>
                     <div class="order-actions">
@@ -250,7 +273,27 @@
             if (idx === -1) return;
 
             const order = orders[idx];
-            const sisa = order.sisa || (order.hargaTotal ? order.hargaTotal * 0.5 : 500000);
+            const dp = order.dp || (order.hargaTotal ? order.hargaTotal * 0.5 : 500000);
+            const sisa = order.sisa || dp;
+
+            if (act === "deal-dp") {
+                order.status = "PROSES_EDIT";
+                saveOrders(orders);
+
+                const waNum = formatWaNumber(order.wa);
+                const pesanDeal = encodeURIComponent(
+                    `Halo *${order.nama}*, pembayaran DP 50% (*${formatRp(dp)}*) untuk kode booking *${order.kode}* sudah kami terima! ✅\n\n` +
+                    `Dengan ini pemesanan jasa fotografi *Ruang Cerita* dinyatakan *DEAL* dengan detail:\n` +
+                    `• Paket: ${order.paket} (${order.durasi || "-"})\n` +
+                    `• Tanggal & Jam: *${order.tanggal}* pukul *${order.jamLabel || order.jam}*\n` +
+                    `• Lokasi: ${order.lokasi || "Area Unpam"}\n` +
+                    `• Sisa Pelunasan: ${formatRp(sisa)} (dibayarkan setelah proses editing selesai)\n\n` +
+                    `Tim fotografer kami akan datang *tepat waktu* di tanggal dan lokasi yang sudah ditentukan. Sampai bertemu di hari spesialmu! 📸✨`
+                );
+
+                window.open(`https://wa.me/${waNum}?text=${pesanDeal}`, "_blank");
+                renderOrders();
+            }
 
             if (act === "tagih") {
                 order.status = "TAGIH_PELUNASAN";
@@ -265,7 +308,7 @@
                     `• Kode Booking: ${order.kode}\n` +
                     `• Sisa Pelunasan (50%): ${formatRp(sisa)}\n` +
                     `• Metode: Transfer via QRIS Ruang Cerita (sama seperti saat pembayaran DP)\n\n` +
-                    `Setelah melakukan pelunasan, silakan balas email ini atau konfirmasi via WhatsApp agar kode akses galeri segera kami kirimkan.\n\n` +
+                    `Setelah melakukan pelunasan, silakan konfirmasi melalui WhatsApp atau balas email ini (${ADMIN_EMAIL}) agar kode akses galeri segera kami kirimkan.\n\n` +
                     `Terima kasih,\nTim Ruang Cerita Photography`;
 
                 await kirimEmailNotifikasi(order.email, order.nama, subject, body);
@@ -306,7 +349,6 @@
             }
         });
 
-        // Tombol simulasi cepat jika ingin langsung tes tanpa isi form booking dulu
         document.getElementById("btn-seed-demo").addEventListener("click", () => {
             const orders = getOrders();
             orders.push({
@@ -323,8 +365,8 @@
                 sisa: 500000,
                 nama: "Rahma Agustin (Simulasi)",
                 wa: "081234567890",
-                email: "rahma.simulasi@gmail.com",
-                status: "PROSES_EDIT"
+                email: "kimchioo044@gmail.com",
+                status: "MENUNGGU_DP"
             });
             saveOrders(orders);
             renderOrders();
