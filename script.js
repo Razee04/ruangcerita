@@ -122,7 +122,7 @@ window.GALERI_KLIEN = [
     if (!bookingForm) return;
 
     // GANTI 2 BARIS INI DENGAN KUNCI SUPABASE KAMU
-    const SUPABASE_URL = "https://iltrkjqzwhqfgjgayree.supabase.co/rest/v1/";
+    const SUPABASE_URL = "https://iltrkjqzwhqfgjgayree.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_0HZrpL7lAMjKTrS6fJZfSA_KetNkLrA";
     const WA_ADMIN = "6282220052600";
 
