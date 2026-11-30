@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Informasi halaman, font, stylesheet, dan JavaScript bersama. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f5f0">
+    <meta name="description" content="Pilih paket fotografi dan videografi Ruang Cerita yang sesuai dengan kebutuhanmu.">
+    <title>Paket &amp; Harga — Ruang Cerita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navbar: navigasi lintas halaman dan menu responsif. -->
+    <header class="site-header">
+        <nav class="container nav-wrap" aria-label="Navigasi utama">
+            <a class="brand" href="index.html" aria-label="Ruang Cerita, beranda">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>ruang<span>cerita</span></span>
+            </a>
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Buka menu"
+                aria-expanded="false"
+                aria-controls="primary-menu"
+            >☰</button>
+            <ul class="nav-links" id="primary-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="portofolio.html">Portofolio</a></li>
+                <li><a href="paket.html" aria-current="page">Paket</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li>
+                    <a class="nav-contact" href="#contact">
+                        Hubungi kami <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Daftar harga dan rincian yang termasuk di setiap paket. -->
+        <section class="packages">
+            <div class="container">
+                <div class="packages-heading">
+                    <span class="eyebrow">Investasi untuk kenangan</span>
+                    <h1 class="section-title">Paket yang pas untuk ceritamu.</h1>
+                    <p class="section-intro">
+                        Pilihan sederhana untuk memulai. Semua paket bisa disesuaikan
+                        dengan kebutuhan hari spesialmu.
+                    </p>
+                </div>
+
+                <div class="package-grid">
+                    <article class="package-card">
+                        <span class="package-name">Intimate</span>
+                        <h2>Hari sederhana</h2>
+                        <p class="package-price">Rp500rb <small>/ mulai dari</small></p>
+                        <p class="package-desc">Untuk momen singkat yang terasa begitu berarti.</p>
+                        <ul class="package-features">
+                            <li>1 fotografer profesional</li>
+                            <li>Durasi sesi 1 jam</li>
+                            <li>12 foto edit pilihan</li>
+                            <li>DP 50% (Rp250rb) via QRIS</li>
+                        </ul>
+                        <a class="button button--outline" href="booking.html?paket=intimate">
+                            Booking paket <span class="arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </article>
+
+                    <article class="package-card package-card--featured">
+                        <span class="popular">Paling dipilih</span>
+                        <span class="package-name">Storyteller</span>
+                        <h2>Cerita lengkap</h2>
+                        <p class="package-price">Rp1jt <small>/ mulai dari</small></p>
+                        <p class="package-desc">Untuk merangkai cerita utuh dari awal hingga akhir.</p>
+                        <ul class="package-features">
+                            <li>1 fotografer + 1 videografer</li>
+                            <li>Durasi sesi 2 jam</li>
+                            <li>25 foto edit pilihan</li>
+                            <li>Highlight video 1 menit</li>
+                            <li>DP 50% (Rp500rb) via QRIS</li>
+                        </ul>
+                        <a class="button" href="booking.html?paket=storyteller">
+                            Booking paket <span class="arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </article>
+
+                    <article class="package-card">
+                        <span class="package-name">Everlasting</span>
+                        <h2>Kenangan penuh</h2>
+                        <p class="package-price">Rp1,5jt <small>/ mulai dari</small></p>
+                        <p class="package-desc">packet untuk 5 orang.</p>
+                        <ul class="package-features">
+                            <li>2 fotografer + 1 videografer</li>
+                            <li>Liputan hingga selesai</li>
+                            <li>35 foto edit pilihan</li>
+                            <li>Film sinematik 3–5 menit</li>
+                            
+                        </ul>
+                        <a class="button button--outline" href="#contact">
+                            Pilih paket <span class="arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </article>
+                </div>
+
+                <p class="package-note">
+                    Harga dapat berubah sesuai lokasi dan kebutuhan. Hubungi kami
+                    untuk penawaran yang lebih personal.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer: tautan ke halaman lain dan informasi kontak. -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark" aria-hidden="true">r.</span>
+                        <span>ruang<span>cerita</span></span>
+                    </a>
+                    <p>
+                        Foto dan video yang mengubah momen menjadi cerita yang ingin
+                        kamu simpan selamanya.
+                    </p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-col">
+                        <h2>Jelajahi</h2>
+                        <a href="layanan.html">Layanan</a>
+                        <a href="portofolio.html">Portofolio</a>
+                        <a href="paket.html">Paket</a>
+                        <a href="tentang.html">Tentang kami</a>
+                    </div>
+                    <div class="footer-col">
+                        <h2>Kontak</h2>
+                        <a href="mailto:ruangcerita@gmail.com">ruangcerita@gmail.com</a>
+                        <a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
+                        <p>Tangerang Selatan, Indonesia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Ruang Cerita. Dibuat dengan sepenuh hati.</span>
+                <span>Semua cerita punya tempat di sini ♡</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

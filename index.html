@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Informasi halaman, font, stylesheet, dan JavaScript bersama. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f5f0">
+    <meta name="description" content="Ruang Cerita mengabadikan momen spesial melalui fotografi dan videografi yang hangat, jujur, dan penuh cerita.">
+    <title>Ruang Cerita — Foto &amp; Video untuk Momen Berarti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navbar: logo kembali ke beranda, menu menuju halaman lain. -->
+    <header class="site-header">
+        <nav class="container nav-wrap" aria-label="Navigasi utama">
+            <a class="brand" href="index.html" aria-label="Ruang Cerita, beranda">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>ruang<span>cerita</span></span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Buka menu"
+                aria-expanded="false"
+                aria-controls="primary-menu"
+            >☰</button>    
+
+            <ul class="nav-links" id="primary-menu">
+                <li><a href="index.html" aria-current="page">Beranda</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="portofolio.html">Portofolio</a></li>
+                <li><a href="paket.html">Paket</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="tentang.html">Tentang kami</a></li>
+                <li>
+                    <a class="nav-contact" href="#contact">
+                        Hubungi kami <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero: pengenalan brand dan tautan ke portofolio serta paket. -->
+        <section class="container hero" id="home">
+            <div class="hero-copy">
+                <span class="eyebrow">Cerita yang layak dikenang</span>
+                <h1>Momen berlalu.<br><em>Cerita menetap.</em></h1>
+                <p>
+                    Kami mengabadikan momen paling berarti dengan foto dan video
+                    yang terasa dekat, jujur, dan selalu ingin kamu lihat kembali.
+                </p>
+                <div class="hero-actions">
+                    <a class="button" href="paket.html">
+                        Lihat paket kami <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="button button--outline" href="portofolio.html">Jelajahi karya</a>
+                </div>
+                <div class="hero-note">
+                    <div class="avatar-stack" aria-hidden="true">
+                        <span>AN</span><span>RA</span><span>DI</span><span>+</span>
+                    </div>
+                    <span><strong>120+ cerita</strong> telah kami abadikan</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image">
+                    <img
+                        src="asset/wisuda7.jpeg"
+                        alt="Pasangan pengantin merayakan momen bersama"
+                        fetchpriority="high"
+                    >
+                </div>
+                <div class="hero-caption">
+                    <strong>Hari yang luar biasa</strong>
+                    <span>Tangerang Selatan, Indonesia</span>
+                </div>
+                <div class="hero-stamp" aria-label="Momenmu, cerita kami">
+                    <span>Momenmu</span><strong>♡</strong><span>Cerita kami</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ringkasan layanan dengan tautan ke halaman layanan lengkap. -->
+        <section class="services" aria-label="Ringkasan layanan">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">Apa yang kami lakukan</span>
+                        <h2 class="section-title">Cerita dalam berbagai bentuk.</h2>
+                        <p class="section-intro">
+                            Dari hari wisuda hingga momen keluarga, kami bantu
+                            mengabadikan cerita dengan hangat.
+                        </p>
+                    </div>
+                    <a class="button button--outline" href="layanan.html">
+                        Lihat layanan <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   <!-- Footer: tautan ke halaman lain dan informasi kontak. -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark" aria-hidden="true">r.</span>
+                        <span>ruang<span>cerita</span></span>
+                    </a>
+                    <p>
+                        Foto dan video yang mengubah momen menjadi cerita yang ingin
+                        kamu simpan selamanya.
+                    </p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-col">
+                        <h2>Jelajahi</h2>
+                        <a href="layanan.html">Layanan</a>
+                        <a href="portofolio.html">Portofolio</a>
+                        <a href="paket.html">Paket</a>
+                        <a href="tentang.html">Tentang kami</a>
+                    </div>
+                    <div class="footer-col">
+                        <h2>Kontak</h2>
+                        <a href="mailto:ruangcerita@gmail.com">ruangcerita@gmail.com</a>
+                        <a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
+                        <p>Tangerang Selatan, Indonesia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Ruang Cerita. Dibuat dengan sepenuh hati.</span>
+                <span>Semua cerita punya tempat di sini ♡</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

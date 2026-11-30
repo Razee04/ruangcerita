@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Informasi halaman, font, stylesheet, dan JavaScript bersama. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f5f0">
+    <meta name="description" content="Lihat pilihan portofolio foto dan video karya tim Ruang Cerita.">
+    <title>Portofolio — Ruang Cerita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navbar: tautan lintas halaman dan menu responsif. -->
+    <header class="site-header">
+        <nav class="container nav-wrap" aria-label="Navigasi utama">
+            <a class="brand" href="index.html" aria-label="Ruang Cerita, beranda">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>ruang<span>cerita</span></span>
+            </a>
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Buka menu"
+                aria-expanded="false"
+                aria-controls="primary-menu"
+            >☰</button>
+            <ul class="nav-links" id="primary-menu">
+                <li><a href="index.html" aria-current="page">Beranda</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="portofolio.html">Portofolio</a></li>
+                <li><a href="paket.html">Paket</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="tentang.html">Tentang kami</a></li>
+                <li>
+                    <a class="nav-contact" href="#contact">
+                        Hubungi kami <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Carousel sorotan foto; perpindahan otomatis diatur oleh script.js. -->
+        <section class="portfolio-carousel" aria-label="Sorotan portofolio">
+            <div class="carousel-track">
+                <article class="carousel-slide is-active" aria-hidden="false">
+                    <img
+                        src="asset/wisuda6.jpeg"
+                        alt="Pasangan pengantin berjalan bersama di alam terbuka"
+                    >
+                    <div class="carousel-caption">
+                        <span class="eyebrow">Cerita pilihan</span>
+                        <h2></h2>
+                        <p> Tangerang Selatan</p>
+                    </div>
+                </article>
+                <article class="carousel-slide" aria-hidden="true">
+                    <img
+                        src="asset/wisuda8.jpeg"
+                        alt="Keluarga kecil menikmati waktu bersama"
+                        loading="lazy"
+                    >
+                    <div class="carousel-caption">
+                        <span class="eyebrow">Cerita pilihan</span>
+                        <h2></h2>
+                        <p> Tangerang Selatan</p>
+                    </div>
+                </article>
+                <article class="carousel-slide" aria-hidden="true">
+                    <img
+                        src="asset/wisuda5.jpeg"
+                        alt="Pasangan merayakan hari pernikahan mereka"
+                        loading="lazy"
+                    >
+                    <div class="carousel-caption">
+                        <span class="eyebrow">Cerita pilihan</span>
+                        <h2></h2>
+                        <p> Tangerang Selatan</p>
+                    </div>
+                </article>
+            </div>
+            <button class="carousel-control carousel-control--prev" type="button" aria-label="Foto sebelumnya">‹</button>
+            <button class="carousel-control carousel-control--next" type="button" aria-label="Foto berikutnya">›</button>
+            <div class="carousel-dots" aria-label="Pilih foto"></div>
+        </section>
+
+        <!-- Galeri utama tetap dipertahankan di bawah carousel. -->
+        <section class="portfolio container">
+            <div class="portfolio-top">
+                <div>
+                    <span class="eyebrow">Potongan cerita</span>
+                    <h1 class="section-title">Beberapa yang kami simpan.</h1>
+                    <p class="section-intro">
+                        Kisah nyata, tawa yang lepas, dan detail kecil yang sering
+                        luput dari perhatian.
+                    </p>
+                </div>
+                <span class="eyebrow">2023 — 2025</span>
+            </div>
+            <div class="portfolio-grid">
+                <article class="portfolio-item">
+                    <img
+                        src="asset/wisuda7.jpeg"
+                        alt="Pasangan pengantin berjalan bersama di alam terbuka"
+                        loading="lazy"
+                    >
+                    <div class="portfolio-label">
+                        <strong>Wisuda</strong>
+                        <span> Tangerang Selatan</span>
+                    </div>
+                </article>
+                <article class="portfolio-item">
+                    <img
+                        src="asset/wisuda8.jpeg"
+                        alt="Keluarga kecil menikmati waktu bersama"
+                        loading="lazy"
+                    >
+                    <div class="portfolio-label">
+                        <strong>Wisuda</strong>
+                        <span> Tangerang Selatan</span>
+                    </div>
+                </article>
+                <article class="portfolio-item">
+                    <img
+                        src="asset/wisuda9.jpg.jpeg"
+                        alt="Dekorasi meja untuk sebuah acara spesial"
+                        loading="lazy"
+                    >
+                    <div class="portfolio-label">
+                        <strong>Wisuda</strong>
+                        <span>Tangerang Selatan</span>
+                    </div>
+                </article>
+                <article class="portfolio-item">
+                    <img
+                        src="asset/wisuda5.jpeg"
+                        alt="Pasangan merayakan hari pernikahan mereka"
+                        loading="lazy"
+                    >
+                    <div class="portfolio-label">
+                        <strong>Wisuda</strong>
+                        <span> Tangerang Selatan</span>
+                    </div>
+                </article>
+                <article class="portfolio-item">
+                    <img
+                        src="asset/wisuda6.jpeg"
+                        alt="Momen bahagia di sebuah perayaan"
+                        loading="lazy"
+                    >
+                    <div class="portfolio-label">
+                        <strong>wisuda</strong>
+                        <span>Tangerang Selatan</span>
+                    </div>
+                </article>
+            </div>
+            <div class="portfolio-footer">
+                <a class="button button--outline" href="#contact">
+                    Punya cerita untuk kami? <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+   <!-- Footer: tautan ke halaman lain dan informasi kontak. -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark" aria-hidden="true">r.</span>
+                        <span>ruang<span>cerita</span></span>
+                    </a>
+                    <p>
+                        Foto dan video yang mengubah momen menjadi cerita yang ingin
+                        kamu simpan selamanya.
+                    </p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-col">
+                        <h2>Jelajahi</h2>
+                        <a href="layanan.html">Layanan</a>
+                        <a href="portofolio.html">Portofolio</a>
+                        <a href="paket.html">Paket</a>
+                        <a href="tentang.html">Tentang kami</a>
+                    </div>
+                    <div class="footer-col">
+                        <h2>Kontak</h2>
+                        <a href="mailto:ruangcerita@gmail.com">ruangcerita@gmail.com</a>
+                        <a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
+                        <p>Tangerang Selatan, Indonesia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Ruang Cerita. Dibuat dengan sepenuh hati.</span>
+                <span>Semua cerita punya tempat di sini ♡</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
