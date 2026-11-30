@@ -81,7 +81,7 @@ if (carousel) {
 (function () {
     const KEY = "rc_galeri_klien";
     const form = document.getElementById("login-form");
-    if (!form) return; // <-- TAMBAHKAN BARIS INI
+    if (!form) return;
 
     const err = document.getElementById("login-error");
     let gagal = 0, kunciSampai = 0;
@@ -114,10 +114,10 @@ if (carousel) {
 })();
 
 // Daftar klien. Tambah klien baru lewat buat-akses.html, lalu tempel hasilnya di sini.
-// "halaman" = halaman yang dibuka setelah klien berhasil masuk.
 window.GALERI_KLIEN = [
-  { id: "demo", nama: "Klien Demo", hash: "b0c2e639eedf612b7f964a045c290a0b0df0dff23a803fc606ebbaf5a9342b85", halaman: "klien/demo.html" }  // password: demo123 (hapus sebelum live)
+    { id: "demo", nama: "Klien Demo", hash: "b0c2e639eedf612b7f964a045c290a0b0df0dff23a803fc606ebbaf5a9342b85", halaman: "klien/demo.html" }
 ];
+
 /* ==========================================================================
    Sistem Booking Jadwal & Simulasi QRIS DP 50% (Ruang Cerita - Area Unpam)
    ========================================================================== */
@@ -158,10 +158,8 @@ window.GALERI_KLIEN = [
 
     const formatRupiah = (angka) => "Rp" + angka.toLocaleString("id-ID");
 
-    // Ambil daftar jadwal terisi dari localStorage + contoh jadwal terisi default
     function getBookedList() {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_BOOKINGS) || "[]");
-        return saved;
+        return JSON.parse(localStorage.getItem(STORAGE_BOOKINGS) || "[]");
     }
 
     // Set minimal tanggal hari ini & baca parameter ?paket= dari URL
@@ -229,7 +227,7 @@ window.GALERI_KLIEN = [
         document.getElementById("sum-harga-sisa").textContent = formatRupiah(sisa);
     }
 
-    // Generate gambar QRIS siap unduh (bisa diganti file foto asli di folder asset/)
+    // Generate gambar QRIS simulasi siap unduh
     function generateQrisImage(kodeBooking, nominalText) {
         const canvas = document.createElement("canvas");
         canvas.width = 400;
@@ -239,7 +237,6 @@ window.GALERI_KLIEN = [
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Header QRIS
         ctx.fillStyle = "#202b25";
         ctx.font = "bold 22px sans-serif";
         ctx.textAlign = "center";
@@ -249,7 +246,6 @@ window.GALERI_KLIEN = [
         ctx.fillStyle = "#6d756e";
         ctx.fillText(`Kode: ${kodeBooking} | DP: ${nominalText}`, 200, 62);
 
-        // Pola matriks QR deterministik dari kodeBooking
         const size = 21;
         const cell = 12;
         const startX = (400 - size * cell) / 2;
@@ -303,20 +299,37 @@ window.GALERI_KLIEN = [
 
         const nama = document.getElementById("booking-nama").value.trim();
         const wa = document.getElementById("booking-wa").value.trim();
+        const emailInput = document.getElementById("booking-email");
+        const email = emailInput ? emailInput.value.trim() : "";
         const catatan = document.getElementById("booking-catatan").value.trim();
+
         const paket = PAKET_DATA[elPaket.value];
         const dp = paket.harga * 0.5;
+        const sisa = paket.harga - dp;
         const kodeBooking = "RC-" + Math.floor(1000 + Math.random() * 9000);
         const jamId = selectedSlot.split(" ")[0].replace(".", ":");
 
-        // Simpan slot ke localStorage agar jadwal langsung terkunci
+        // Simpan lengkap ke localStorage untuk dikelola di halaman admin.html
         const booked = getBookedList();
         booked.push({
             kode: kodeBooking,
             tanggal: elTanggal.value,
             jam: jamId,
+            jamLabel: selectedSlot,
+            lokasi: elLokasi.value,
+            kategori: elKategori.value,
             paket: paket.nama,
-            nama: nama
+            durasi: paket.durasi,
+            hargaTotal: paket.harga,
+            dp: dp,
+            sisa: sisa,
+            nama: nama,
+            wa: wa,
+            email: email,
+            catatan: catatan,
+            status: "PROSES_EDIT",
+            kodeGaleri: "",
+            pwGaleri: ""
         });
         localStorage.setItem(STORAGE_BOOKINGS, JSON.stringify(booked));
 
@@ -337,6 +350,7 @@ window.GALERI_KLIEN = [
             `Halo Ruang Cerita, saya sudah melakukan booking & pembayaran DP 50% via QRIS:%0A%0A` +
             `• Kode Booking: *${kodeBooking}*%0A` +
             `• Nama: ${nama} (${wa})%0A` +
+            (email ? `• Email: ${email}%0A` : ``) +
             `• Paket: ${paket.nama} (${paket.durasi})%0A` +
             `• Momen: ${elKategori.value}%0A` +
             `• Jadwal: ${elTanggal.value} pukul ${selectedSlot}%0A` +
@@ -367,5 +381,3 @@ window.GALERI_KLIEN = [
     // Inisialisasi awal
     renderSlots();
 })();
-
-

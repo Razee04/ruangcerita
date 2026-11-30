@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Hasil Foto — Ruang Cerita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container nav-wrap">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>ruang<span>cerita</span></span>
+            </a>
+            <a class="nav-contact" href="../galeri.html" id="btn-logout-top">Keluar Galeri ↗</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="klien-bar">
+            <div>
+                <span class="eyebrow">Galeri Pribadi Klien</span>
+                <h1 class="section-title">Sesi Wisuda Unpam — Demo</h1>
+                <p class="section-intro">
+                    Berikut cuplikan hasil editan terbaik dari sesimu. Untuk mengunduh seluruh foto dan video dalam resolusi penuh (HD), silakan buka folder Google Drive melalui tombol di samping.
+                </p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <!-- Ganti href dengan link folder Google Drive klien -->
+                <a class="button" href="https://drive.google.com/drive/folders/1T0aKQxGm3Eo65T4D6TETXq8Cf34550L7?usp=drive_link" target="_blank" rel="noreferrer">
+                    Buka &amp; Unduh File HD (Google Drive) ↗
+                </a>
+                <button type="button" id="btn-logout">Kunci Kembali</button>
+            </div>
+        </div>
+
+        <!-- Grid Preview Foto (Cukup 3-6 foto cuplikan terbaik) -->
+        <div class="klien-grid">
+            <figure class="klien-item">
+                <img src="../asset/wisuda4.jpg" alt="Cuplikan hasil foto 1">
+            </figure>
+
+            <figure class="klien-item">
+                <img src="../asset/wisuda5.jpg" alt="Cuplikan hasil foto 2">
+            </figure>
+
+            <figure class="klien-item">
+                <img src="../asset/wisuda6.jpg" alt="Cuplikan hasil foto 3">
+            </figure>
+        </div>
+    </main>
+
+    <script>
+        if (!sessionStorage.getItem("rc_galeri_klien")) {
+            location.replace("../galeri.html");
+        }
+        const keluar = () => {
+            sessionStorage.removeItem("rc_galeri_klien");
+            location.href = "../galeri.html";
+        };
+        document.getElementById("btn-logout").addEventListener("click", keluar);
+        document.getElementById("btn-logout-top").addEventListener("click", (e) => {
+            e.preventDefault();
+            keluar();
+        });
+    </script>
+</body>
+</html>

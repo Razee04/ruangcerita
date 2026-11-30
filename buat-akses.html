@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Akses Galeri Klien — Ruang Cerita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-wrap {
+            max-width: 680px;
+            margin: 64px auto 96px;
+            padding: 36px 32px;
+            border: 1px solid var(--line);
+            background: var(--white);
+        }
+        .admin-wrap h1 {
+            margin: 8px 0 8px;
+            font: 600 2rem var(--serif);
+        }
+        .admin-sub {
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: .9rem;
+            line-height: 1.6;
+        }
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .output-box {
+            display: none;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+        }
+        .output-box.is-ready {
+            display: block;
+        }
+        .output-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 18px 0 8px;
+            font-size: .85rem;
+            font-weight: 700;
+        }
+        .copy-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--green);
+            border-radius: 3px;
+            background: transparent;
+            color: var(--green);
+            font: inherit;
+            font-size: .78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .copy-btn:hover {
+            background: var(--green);
+            color: #fff;
+        }
+        @media (max-width: 580px) {
+            .admin-grid { grid-template-columns: 1fr; }
+            .admin-wrap { padding: 26px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container nav-wrap">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>ruang<span>cerita</span></span>
+            </a>
+            <a class="nav-contact" href="galeri.html">Buka Halaman Login Galeri ↗</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="admin-wrap">
+            <span class="eyebrow">Alat Bantu Admin</span>
+            <h1>Buat Akses Galeri Klien</h1>
+            <p class="admin-sub">
+                Isi data pelanggan yang hasil foto/videonya sudah selesai diedit. Alat ini otomatis membuatkan baris kode untuk <code>script.js</code> dan template pesan WhatsApp untuk dikirim ke klien.
+            </p>
+
+            <form id="gen-form">
+                <div class="admin-grid">
+                    <div class="field">
+                        <label for="in-nama">Nama Klien / Acara</label>
+                        <input type="text" id="in-nama" placeholder="Contoh: Wisuda Rahma Agustin" required>
+                    </div>
+                    <div class="field">
+                        <label for="in-id">Kode Akses (Huruf Kecil &amp; Tanpa Spasi)</label>
+                        <input type="text" id="in-id" placeholder="Contoh: rahma-unpam" required>
+                    </div>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="field">
+                        <label for="in-pw">Password Klien</label>
+                        <input type="text" id="in-pw" placeholder="Contoh: wisuda2026" required>
+                    </div>
+                    <div class="field">
+                        <label for="in-url">Link Halaman Galeri Publik</label>
+                        <input type="url" id="in-url" value="https://razee04.github.io/Web-Photographer/galeri.html" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="button" style="width:100%; margin-top:8px; cursor:pointer;">
+                    Generate Kode &amp; Pesan WhatsApp ↗
+                </button>
+            </form>
+
+            <div class="output-box" id="output-box">
+                <div class="output-label">
+                    <span>1. Tempel ke <code>window.GALERI_KLIEN</code> di <code>script.js</code>:</span>
+                    <button type="button" class="copy-btn" data-target="out-js">Salin Kode JS</button>
+                </div>
+                <pre class="hasil" id="out-js"></pre>
+
+                <div class="output-label">
+                    <span>2. Simpan file HTML galeri klien di folder:</span>
+                    <button type="button" class="copy-btn" data-target="out-path">Salin Path</button>
+                </div>
+                <pre class="hasil" id="out-path"></pre>
+
+                <div class="output-label">
+                    <span>3. Template Pesan WhatsApp untuk Dikirim ke Pelanggan:</span>
+                    <button type="button" class="copy-btn" data-target="out-wa">Salin Pesan WA</button>
+                </div>
+                <pre class="hasil" id="out-wa" style="font-family:var(--sans); white-space:pre-wrap;"></pre>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        async function sha256(teks) {
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(teks));
+            return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        const genForm = document.getElementById("gen-form");
+        const outBox = document.getElementById("output-box");
+
+        genForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const nama = document.getElementById("in-nama").value.trim();
+            const id = document.getElementById("in-id").value.trim().toLowerCase().replace(/\s+/g, "-");
+            const pw = document.getElementById("in-pw").value;
+            const url = document.getElementById("in-url").value.trim();
+
+            // Rumus persis seperti pengecekan login di script.js: sha256(id + ":" + pw)
+            const hash = await sha256(id + ":" + pw);
+            const pathHalaman = `klien/${id}.html`;
+
+            document.getElementById("out-js").textContent =
+                `  { id: "${id}", nama: "${nama}", hash: "${hash}", halaman: "${pathHalaman}" },`;
+
+            document.getElementById("out-path").textContent = pathHalaman;
+
+            document.getElementById("out-wa").textContent =
+`Halo *${nama}*, terima kasih sudah mempercayakan momenmu kepada *Ruang Cerita*! ✨
+
+Hasil foto dan video kamu sudah selesai diedit dan siap diunduh melalui website kami:
+🔗 Link Galeri: ${url}
+🔑 Kode Klien: *${id}*
+🔒 Password: *${pw}*
+
+Silakan login menggunakan kode dan password di atas untuk melihat serta mengunduh seluruh file dengan kualitas penuh. Terima kasih! ♡`;
+
+            outBox.classList.add("is-ready");
+        });
+
+        document.querySelectorAll(".copy-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                const text = document.getElementById(btn.dataset.target).textContent;
+                await navigator.clipboard.writeText(text);
+                const ori = btn.textContent;
+                btn.textContent = "Tersalin ✓";
+                setTimeout(() => (btn.textContent = ori), 1500);
+            });
+        });
+    </script>
+</body>
+</html>
