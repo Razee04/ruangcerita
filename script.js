@@ -20,7 +20,7 @@ if (menuToggle && menu) {
     });
 }
 
-// Carousel hanya aktif di halaman yang memiliki elemen portofolio-carousel.
+// Carousel portofolio
 const carousel = document.querySelector(".portfolio-carousel");
 
 if (carousel) {
@@ -29,7 +29,6 @@ if (carousel) {
     let activeSlide = 0;
     let autoplay;
 
-    // Menampilkan slide berdasarkan indeks dan memperbarui status aksesibilitas.
     function showSlide(index) {
         activeSlide = (index + slides.length) % slides.length;
         slides.forEach((slide, slideIndex) => {
@@ -40,13 +39,11 @@ if (carousel) {
         });
     }
 
-    // Mulai ulang timer setelah interaksi agar pengguna sempat membaca slide.
     function restartAutoplay() {
         window.clearInterval(autoplay);
         autoplay = window.setInterval(() => showSlide(activeSlide + 1), 3000);
     }
 
-    // Buat indikator navigasi sesuai jumlah slide yang tersedia.
     slides.forEach((_, index) => {
         const dot = document.createElement("button");
         dot.className = "carousel-dot";
@@ -113,21 +110,21 @@ if (carousel) {
     });
 })();
 
-// Daftar klien. Tambah klien baru lewat buat-akses.html, lalu tempel hasilnya di sini.
 window.GALERI_KLIEN = [
     { id: "demo", nama: "Klien Demo", hash: "b0c2e639eedf612b7f964a045c290a0b0df0dff23a803fc606ebbaf5a9342b85", halaman: "klien/demo.html" }
 ];
 
 /* ==========================================================================
-   Sistem Booking Jadwal & Simulasi QRIS DP 50% (Ruang Cerita - Area Unpam)
+   Sistem Booking Jadwal & QRIS DP 50% Terhubung ke Supabase
    ========================================================================== */
 (function () {
     const bookingForm = document.getElementById("booking-form");
     if (!bookingForm) return;
 
-    // Ganti nomor WA admin Ruang Cerita di sini (format 628xxx)
+    // GANTI 2 BARIS INI DENGAN KUNCI SUPABASE KAMU
+    const SUPABASE_URL = "https://iltrkjqzwhqfgjgayree.supabase.co/rest/v1/";
+    const SUPABASE_ANON_KEY = "sb_publishable_0HZrpL7lAMjKTrS6fJZfSA_KetNkLrA";
     const WA_ADMIN = "6282220052600";
-    const STORAGE_BOOKINGS = "rc_booked_slots_v1";
 
     const PAKET_DATA = {
         intimate: { nama: "Paket Intimate", harga: 500000, durasi: "1 Jam" },
@@ -150,19 +147,44 @@ window.GALERI_KLIEN = [
     const elSlotHint = document.getElementById("slot-hint");
     const elInfoDurasi = document.getElementById("info-durasi");
     const elErr = document.getElementById("booking-error");
-
     const modal = document.getElementById("qris-modal");
     const btnCloseModal = document.getElementById("qris-close");
 
     let selectedSlot = "";
-
     const formatRupiah = (angka) => "Rp" + angka.toLocaleString("id-ID");
 
-    function getBookedList() {
-        return JSON.parse(localStorage.getItem(STORAGE_BOOKINGS) || "[]");
+    const sbHeaders = {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json"
+    };
+
+    async function fetchBookedByDate(tanggal) {
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?tanggal=eq.${tanggal}&select=jam`, {
+                headers: sbHeaders
+            });
+            if (!res.ok) return [];
+            return await res.json();
+        } catch (err) {
+            console.error("Gagal mengambil slot dari Supabase:", err);
+            return [];
+        }
     }
 
-    // Set minimal tanggal hari ini & baca parameter ?paket= dari URL
+    async function insertBookingToSupabase(payload) {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings`, {
+            method: "POST",
+            headers: { ...sbHeaders, "Prefer": "return=representation" },
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+            const detail = await res.text();
+            throw new Error(detail);
+        }
+        return await res.json();
+    }
+
     const todayStr = new Date().toISOString().split("T")[0];
     elTanggal.min = todayStr;
     elTanggal.value = todayStr;
@@ -173,17 +195,17 @@ window.GALERI_KLIEN = [
         elPaket.value = paramPaket;
     }
 
-    // Render pilihan slot jam sesuai tanggal & durasi paket
-    function renderSlots() {
+    async function renderSlots() {
         const tanggal = elTanggal.value;
         const paket = PAKET_DATA[elPaket.value];
-        const booked = getBookedList();
-
+        elSlotHint.textContent = "Mengecek ketersediaan jadwal real-time...";
         elSlotGrid.innerHTML = "";
         selectedSlot = "";
 
+        const booked = await fetchBookedByDate(tanggal);
+
         JAM_SLOTS.forEach((slot) => {
-            const isBooked = booked.some((b) => b.tanggal === tanggal && b.jam === slot.id);
+            const isBooked = booked.some((b) => b.jam === slot.id);
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "slot-btn";
@@ -208,7 +230,6 @@ window.GALERI_KLIEN = [
         updateSummary();
     }
 
-    // Perbarui ringkasan & hitungan DP 50%
     function updateSummary() {
         const paket = PAKET_DATA[elPaket.value];
         const dp = paket.harga * 0.5;
@@ -227,7 +248,6 @@ window.GALERI_KLIEN = [
         document.getElementById("sum-harga-sisa").textContent = formatRupiah(sisa);
     }
 
-    // Generate gambar QRIS simulasi siap unduh
     function generateQrisImage(kodeBooking, nominalText) {
         const canvas = document.createElement("canvas");
         canvas.width = 400;
@@ -288,7 +308,7 @@ window.GALERI_KLIEN = [
     elKategori.addEventListener("change", updateSummary);
     elLokasi.addEventListener("change", updateSummary);
 
-    bookingForm.addEventListener("submit", (e) => {
+    bookingForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         elErr.textContent = "";
 
@@ -296,6 +316,11 @@ window.GALERI_KLIEN = [
             elErr.textContent = "Silakan pilih salah satu jam sesi yang tersedia terlebih dahulu.";
             return;
         }
+
+        const submitBtn = bookingForm.querySelector('button[type="submit"]');
+        const oriBtnText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Menyimpan Jadwal...";
 
         const nama = document.getElementById("booking-nama").value.trim();
         const wa = document.getElementById("booking-wa").value.trim();
@@ -309,61 +334,60 @@ window.GALERI_KLIEN = [
         const kodeBooking = "RC-" + Math.floor(1000 + Math.random() * 9000);
         const jamId = selectedSlot.split(" ")[0].replace(".", ":");
 
-        // Simpan lengkap ke localStorage untuk dikelola di halaman admin.html
-        const booked = getBookedList();
-        booked.push({
-            kode: kodeBooking,
-            tanggal: elTanggal.value,
-            jam: jamId,
-            jamLabel: selectedSlot,
-            lokasi: elLokasi.value,
-            kategori: elKategori.value,
-            paket: paket.nama,
-            durasi: paket.durasi,
-            hargaTotal: paket.harga,
-            dp: dp,
-            sisa: sisa,
-            nama: nama,
-            wa: wa,
-            email: email,
-            catatan: catatan,
-            status: "PROSES_EDIT",
-            kodeGaleri: "",
-            pwGaleri: ""
-        });
-        localStorage.setItem(STORAGE_BOOKINGS, JSON.stringify(booked));
+        try {
+            await insertBookingToSupabase({
+                kode: kodeBooking,
+                tanggal: elTanggal.value,
+                jam: jamId,
+                jam_label: selectedSlot,
+                lokasi: elLokasi.value,
+                kategori: elKategori.value,
+                paket: paket.nama,
+                durasi: paket.durasi,
+                harga_total: paket.harga,
+                dp: dp,
+                sisa: sisa,
+                nama: nama,
+                wa: wa,
+                email: email,
+                catatan: catatan,
+                status: "MENUNGGU_DP"
+            });
 
-        // Tampilkan QRIS & siapkan link download + konfirmasi WA
-        const qrisDataUrl = generateQrisImage(kodeBooking, formatRupiah(dp));
-        const imgEl = document.getElementById("qris-img");
-        const dlBtn = document.getElementById("btn-download-qris");
-        const waBtn = document.getElementById("btn-konfirmasi-wa");
+            const qrisDataUrl = generateQrisImage(kodeBooking, formatRupiah(dp));
+            document.getElementById("qris-img").src = qrisDataUrl;
+            const dlBtn = document.getElementById("btn-download-qris");
+            dlBtn.href = qrisDataUrl;
+            dlBtn.download = `QRIS-DP-${kodeBooking}.png`;
 
-        imgEl.src = qrisDataUrl;
-        dlBtn.href = qrisDataUrl;
-        dlBtn.download = `QRIS-DP-${kodeBooking}.png`;
+            document.getElementById("pay-kode").textContent = kodeBooking;
+            document.getElementById("pay-nominal").textContent = formatRupiah(dp);
 
-        document.getElementById("pay-kode").textContent = kodeBooking;
-        document.getElementById("pay-nominal").textContent = formatRupiah(dp);
+            const pesanWa =
+                `Halo Ruang Cerita, saya sudah melakukan booking & pembayaran DP 50% via QRIS:%0A%0A` +
+                `• Kode Booking: *${kodeBooking}*%0A` +
+                `• Nama: ${nama} (${wa})%0A` +
+                (email ? `• Email: ${email}%0A` : ``) +
+                `• Paket: ${paket.nama} (${paket.durasi})%0A` +
+                `• Momen: ${elKategori.value}%0A` +
+                `• Jadwal: ${elTanggal.value} pukul ${selectedSlot}%0A` +
+                `• Lokasi: ${elLokasi.value}%0A` +
+                `• Nominal DP (50%): *${formatRupiah(dp)}*%0A` +
+                (catatan ? `• Catatan: ${catatan}%0A` : ``) +
+                `%0ABerikut saya lampirkan bukti transfer QRIS-nya.`;
 
-        const pesanWa =
-            `Halo Ruang Cerita, saya sudah melakukan booking & pembayaran DP 50% via QRIS:%0A%0A` +
-            `• Kode Booking: *${kodeBooking}*%0A` +
-            `• Nama: ${nama} (${wa})%0A` +
-            (email ? `• Email: ${email}%0A` : ``) +
-            `• Paket: ${paket.nama} (${paket.durasi})%0A` +
-            `• Momen: ${elKategori.value}%0A` +
-            `• Jadwal: ${elTanggal.value} pukul ${selectedSlot}%0A` +
-            `• Lokasi: ${elLokasi.value}%0A` +
-            `• Nominal DP (50%): *${formatRupiah(dp)}*%0A` +
-            (catatan ? `• Catatan: ${catatan}%0A` : ``) +
-            `%0ABerikut saya lampirkan bukti transfer QRIS-nya.`;
+            document.getElementById("btn-konfirmasi-wa").href = `https://wa.me/${WA_ADMIN}?text=${pesanWa}`;
 
-        waBtn.href = `https://wa.me/${WA_ADMIN}?text=${pesanWa}`;
-
-        modal.classList.add("is-open");
-        modal.setAttribute("aria-hidden", "false");
-        renderSlots();
+            modal.classList.add("is-open");
+            modal.setAttribute("aria-hidden", "false");
+            await renderSlots();
+        } catch (err) {
+            console.error("Error simpan Supabase:", err);
+            elErr.textContent = "Gagal menyimpan pesanan ke database. Periksa URL & Anon Key Supabase.";
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = oriBtnText;
+        }
     });
 
     btnCloseModal.addEventListener("click", () => {
@@ -378,6 +402,5 @@ window.GALERI_KLIEN = [
         }
     });
 
-    // Inisialisasi awal
     renderSlots();
 })();
