@@ -1,22 +1,30 @@
-// Toggle navigasi pada layar kecil
+// Toggle navigasi hamburger interaktif pada layar mobile (<= 900px)
 const menuToggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#primary-menu");
 
 if (menuToggle && menu) {
-    menuToggle.addEventListener("click", () => {
-        const isOpen = menu.classList.toggle("is-open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute("aria-label", isOpen ? "Tutup menu" : "Buka menu");
-        menuToggle.textContent = isOpen ? "×" : "☰";
+    function setMenuState(open) {
+        menu.classList.toggle("is-open", open);
+        menuToggle.classList.toggle("is-active", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+    }
+
+    menuToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = !menu.classList.contains("is-open");
+        setMenuState(isOpen);
     });
 
     menu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-            menu.classList.remove("is-open");
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.setAttribute("aria-label", "Buka menu");
-            menuToggle.textContent = "☰";
-        });
+        link.addEventListener("click", () => setMenuState(false));
+    });
+
+    // Tutup menu otomatis saat pengguna menyentuh/klik di luar navbar pada HP
+    document.addEventListener("click", (e) => {
+        if (menu.classList.contains("is-open") && !menu.contains(e.target) && !menuToggle.contains(e.target)) {
+            setMenuState(false);
+        }
     });
 }
 
