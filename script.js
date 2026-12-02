@@ -77,7 +77,7 @@ window.GALERI_KLIEN = [
 
     // Koneksi Supabase Ruang Cerita (Tempel Anon Public Key kamu di bawah)
     const SUPABASE_URL = "https://iltrkjqzwhqfgjgayree.supabase.co";
-    const SUPABASE_ANON_KEY = "50290dc7-e6dc-4016-82f2-bbbd17c8c817";
+    const SUPABASE_ANON_KEY = "sb_publishable_0HZrpL7lAMjKTrS6fJZfSA_KetNkLrA";
 
     // Koneksi EmailJS untuk E-Receipt otomatis (jika pembeli mengisi email)
     const EJS_CFG = {
@@ -369,7 +369,7 @@ window.GALERI_KLIEN = [
             await renderSlots();
         } catch (err) {
             console.error("Error simpan Supabase:", err);
-            elErr.textContent = "Gagal terhubung ke database. Pastikan SUPABASE_ANON_KEY di script.js sudah diisi.";
+            elErr.textContent = "Error database: " + err.message;
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = oriBtnText;
