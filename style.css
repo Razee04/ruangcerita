@@ -45,12 +45,12 @@ a { color: inherit; text-decoration: none; }
 .brand span span { color: var(--orange); }
 
 .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; margin: 0; padding: 0; }
-.nav-links a { font-size: .92rem; font-weight: 500; color: var(--muted); transition: color .2s; }
-.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--green); font-weight: 700; }
+.nav-links a:not(.button) { font-size: .92rem; font-weight: 500; color: var(--muted); transition: color .2s; }
+.nav-links a:not(.button):hover,
+.nav-links a:not(.button)[aria-current="page"] { color: var(--green); font-weight: 700; }
 
-.menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink); font-size: 1.2rem; cursor: pointer; }
-
-/* Buttons */
+/* Pastikan teks tombol di navbar selalu putih terang & kontras */
+.nav-links a.button,
 .button {
     display: inline-flex;
     align-items: center;
@@ -61,17 +61,17 @@ a { color: inherit; text-decoration: none; }
     border-radius: 6px;
     border: 1px solid var(--green);
     background: var(--green);
-    color: #fff;
+    color: #FFFFFF !important;
     font: 600 .9rem var(--sans);
     transition: all .2s ease;
     cursor: pointer;
 }
+.nav-links a.button--nav { min-height: 40px; padding: 0 18px; font-size: .86rem; }
 .button:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-1px); }
-.button--outline { background: var(--white); color: var(--green); }
-.button--outline:hover { background: var(--green-soft); color: var(--green); }
-.button--accent { background: var(--orange); border-color: var(--orange); color: #fff; }
+.button--outline { background: var(--white); color: var(--green) !important; }
+.button--outline:hover { background: var(--green-soft); color: var(--green) !important; }
+.button--accent { background: var(--orange); border-color: var(--orange); color: #FFFFFF !important; }
 .button--accent:hover { background: #b4693c; border-color: #b4693c; }
-.button--nav { min-height: 40px; padding: 0 18px; font-size: .85rem; }
 
 /* Typography & Sections */
 .eyebrow {
