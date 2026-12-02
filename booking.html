@@ -213,9 +213,9 @@
                 </div>
 
                 <div class="field">
-                    <label for="booking-catatan">Catatan / Request Gaya (Opsional)</label>
-                    <textarea id="booking-catatan" rows="2" placeholder="Misal: Bawa buket bunga & toga, atau titik kumpul di depan gedung A"></textarea>
-                </div>
+                    <label for="booking-catatan">Request Gaya / Konsep Pose Wajib * <span style="color:var(--muted); font-weight:400;">(Lihat referensi di halaman Portofolio &amp; Pose)</span></label>
+                    <textarea id="booking-catatan" rows="2" placeholder="Wajib diisi — misal: Pose selebrasi toga &amp; buket, walking candid bareng bestie, atau pamer map skripsi ACC" required></textarea>
+                 </div>
 
                 <p id="booking-error" style="color:#b83227; font-size:.88rem; font-weight:600; margin:0 0 12px;"></p>
 
@@ -293,14 +293,21 @@
 
             <!-- Muncul otomatis setelah pelanggan klik tombol Simulasi Sudah Bayar -->
             <div class="receipt-box" id="receipt-success" style="display:none;">
-                <strong style="font-size:.98rem; display:block; margin-bottom:6px;">🎉 Pembayaran Lunas Tercatat di Sistem!</strong>
-                <p style="margin:0 0 8px; line-height:1.55;">
-                    Terima kasih, <strong id="rcp-nama"></strong>! Slot jadwal kamu pada <strong id="rcp-jadwal"></strong> sudah masuk ke dashboard fotografer.
-                </p>
-                <p style="margin:0; font-size:.82rem;" id="rcp-notif-info">
-                    <strong>Kamu tidak perlu chat admin duluan</strong> — Tim Ruang Cerita akan segera menyapa nomor WhatsApp <strong id="rcp-wa"></strong> untuk mengirimkan konfirmasi jadwal resmi.
-                </p>
-            </div>
+             <strong style="font-size:.98rem; display:block; margin-bottom:6px;">🎉 Pembayaran Lunas Tercatat di Sistem!</strong>
+             <p style="margin:0 0 8px; line-height:1.55;">
+                 Terima kasih, <strong id="rcp-nama"></strong>! Slot jadwal kamu pada <strong id="rcp-jadwal"></strong> sudah masuk ke dashboard fotografer.
+             </p>
+             <p style="margin:0 0 10px; font-size:.82rem;" id="rcp-notif-info">
+                 <strong>Kamu tidak perlu chat admin duluan</strong> — Tim Ruang Cerita akan segera menyapa nomor WhatsApp <strong id="rcp-wa"></strong> untuk mengirimkan konfirmasi jadwal resmi.
+             </p>
+             <div style="padding:10px 12px; border-radius:8px; background:#FDF3EC; border:1px solid #ecc6ae; color:#8A4B24; font-size:.8rem; margin-bottom:14px;">
+                 ⏳ <strong>Penting — Masa Berlaku Akses 7 Hari (1 Minggu):</strong> Setelah hasil dikirim admin, link Google Drive (<em>All Files</em>) dan kode galeri hanya aktif selama <strong>7 hari</strong> agar tidak memberatkan server. Segera unduh seluruh fotomu sebelum kedaluwarsa.
+             </div>
+             <div style="display:grid; gap:8px;">
+                 <a class="button" href="index.html" style="width:100%; min-height:42px;">← Kembali ke Beranda</a>
+                 <a class="button button--outline" href="portofolio.html" style="width:100%; min-height:42px;">Lihat Referensi Ide Pose</a>
+             </div>
+         </div>
         </div>
     </div>
 

@@ -77,7 +77,7 @@ window.GALERI_KLIEN = [
 
     // Koneksi Supabase Ruang Cerita (Tempel Anon Public Key kamu di bawah)
     const SUPABASE_URL = "https://iltrkjqzwhqfgjgayree.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_0HZrpL7lAMjKTrS6fJZfSA_KetNkLrA";
+    const SUPABASE_ANON_KEY = "50290dc7-e6dc-4016-82f2-bbbd17c8c817";
 
     // Koneksi EmailJS untuk E-Receipt otomatis (jika pembeli mengisi email)
     const EJS_CFG = {
@@ -92,6 +92,33 @@ window.GALERI_KLIEN = [
         bestie: { nama: "Paket Bestie / Couple", harga: 250000, durasi: "1,5 Jam", edit: "All Files + 30 Foto Edit + Reels" },
         angkatan: { nama: "Paket Angkatan / Organisasi", harga: 450000, durasi: "2,5 Jam", edit: "All Files + 60 Foto Edit + Video" }
     };
+    
+    // Muat paket tambahan buatan admin dari Supabase ke dropdown booking
+    (async function loadCustomPackagesToBooking() {
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/paket_custom?select=*&order=created_at.asc`, {
+                headers: sbHeaders
+            });
+            if (!res.ok) return;
+            const customList = await res.json();
+            customList.forEach((p) => {
+                PAKET_DATA[p.kode_paket] = {
+                    nama: p.nama,
+                    harga: Number(p.harga),
+                    durasi: p.durasi,
+                    edit: p.ringkasan_edit
+                };
+                const opt = document.createElement("option");
+                opt.value = p.kode_paket;
+                opt.textContent = `${p.nama} — ${formatRupiah(Number(p.harga))} (${p.durasi})`;
+                elPaket.appendChild(opt);
+            });
+            if (paramPaket && PAKET_DATA[paramPaket]) {
+                elPaket.value = paramPaket;
+                renderSlots();
+            }
+        } catch (e) {}
+    })();
 
     const JAM_SLOTS = [
         { id: "07:30", label: "07.30 WIB", ket: "Sesi Pagi (Cahaya Segar)" },
@@ -287,7 +314,15 @@ window.GALERI_KLIEN = [
         const nama = document.getElementById("booking-nama").value.trim();
         const wa = document.getElementById("booking-wa").value.trim();
         const email = document.getElementById("booking-email").value.trim();
+        if (!selectedSlot) {
+            elErr.textContent = "Silakan pilih salah satu jam sesi yang tersedia terlebih dahulu.";
+            return;
+        }
         const catatan = document.getElementById("booking-catatan").value.trim();
+        if (!catatan) {
+            elErr.textContent = "Request gaya / konsep pose wajib diisi agar fotografer bisa menyiapkan arahan terbaik.";
+            return;
+        }
 
         const paket = PAKET_DATA[elPaket.value];
         const kodeBooking = "RC-" + Math.floor(1000 + Math.random() * 9000);
@@ -366,6 +401,7 @@ window.GALERI_KLIEN = [
                             `• Paket: ${activeBooking.paket} (${activeBooking.durasi})\n` +
                             `• Jadwal: ${activeBooking.tanggal} pukul ${activeBooking.jam_label}\n` +
                             `• Lokasi: ${activeBooking.lokasi}\n\n` +
+                            `Catatan Penting: Setelah hasil foto dikirimkan oleh admin, batas masa berlaku akses link Google Drive (All Files) dan kode galeri adalah 7 hari (1 minggu) agar tidak memberatkan sistem.\n\n` +
                             `Kamu tidak perlu chat kami duluan — Admin Ruang Cerita akan segera menyapa nomor WhatsApp kamu (${activeBooking.wa}) untuk konfirmasi resmi kehadiran fotografer.\n\n` +
                             `Terima kasih telah mempercayakan ceritamu pada kami!\nTim Ruang Cerita Photography`
                     });

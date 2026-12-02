@@ -137,7 +137,14 @@
             </div>
         </section>
     </main>
+    <script>
+        // Proteksi halaman Generator Hash agar hanya bisa dibuka jika Admin sudah login
+        if (sessionStorage.getItem("rc_admin_logged_in") !== "true") {
+            window.location.replace("admin.html");
+        }
 
+        // ... kode JavaScript asli buat-akses.html di bawahnya tetap biarkan ...
+    </script>
     <script>
         async function sha256(teks) {
             const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(teks));

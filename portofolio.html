@@ -108,7 +108,7 @@
                     Nggak perlu bingung soal gaya—fotografer kami siap mengarahkan pose-pose favorit mahasiswa berikut ini selama sesi berlangsung:
                 </p>
 
-                <div class="pose-grid">
+                <div class="pose-grid" id="grid-ide-pose">
                     <article class="pose-card">
                         <img src="asset/pose-lempar-toga.jpg" alt="Pose Selebrasi Toga dan Buket" onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80'">
                         <div class="pose-card-body">
@@ -199,5 +199,32 @@
         </div>
     </footer>
     <script src="script.js"></script>
+    <script>
+    (async function () {
+        const SUPABASE_URL = "https://iltrkjqzwhqfgjgayree.supabase.co";
+        const SUPABASE_ANON_KEY = "TEMPEL_ANON_PUBLIC_KEY_KAMU_DI_SINI";
+        const grid = document.getElementById("grid-ide-pose");
+        if (!grid) return;
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/pose_referensi?select=*&order=created_at.asc`, {
+                headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": `Bearer ${SUPABASE_ANON_KEY}` }
+            });
+            if (!res.ok) return;
+            const poses = await res.json();
+            poses.forEach((pose) => {
+                const card = document.createElement("article");
+                card.className = "pose-card";
+                card.innerHTML = `
+                    <img src="${pose.gambar_url}" alt="${pose.judul}" onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80'">
+                    <div class="pose-card-body">
+                        <h4>${pose.judul}</h4>
+                        <p>${pose.deskripsi}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        } catch (e) {}
+    })();
+</script>
 </body>
 </html>

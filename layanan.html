@@ -102,7 +102,7 @@
                     Pembayaran dilakukan <strong>Lunas 100% (Full Payment)</strong> saat booking agar jadwal fotografer langsung terkunci eksklusif tanpa perlu repot memikirkan tagihan susulan.
                 </p>
 
-                <div class="grid-3">
+                <div class="grid-3" id="grid-daftar-paket">
                     <article class="price-card">
                         <span class="eyebrow" style="margin-bottom:4px;">Paket Personal</span>
                         <h3 style="margin:0; font:600 1.45rem var(--serif); color:var(--green);">Solo / Sempro</h3>
@@ -180,5 +180,35 @@
         </div>
     </footer>
     <script src="script.js"></script>
+    <script>
+    (async function () {
+        const SUPABASE_URL = "https://iltrkjqzwhqfgjgayree.supabase.co";
+        const SUPABASE_ANON_KEY = "TEMPEL_ANON_PUBLIC_KEY_KAMU_DI_SINI";
+        const grid = document.getElementById("grid-daftar-paket");
+        if (!grid) return;
+        try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/paket_custom?select=*&order=created_at.asc`, {
+                headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": `Bearer ${SUPABASE_ANON_KEY}` }
+            });
+            if (!res.ok) return;
+            const extras = await res.json();
+            extras.forEach((p) => {
+                const el = document.createElement("article");
+                el.className = "price-card" + (p.featured ? " price-card--featured" : "");
+                const listItems = p.includes.split("\n").filter(Boolean).map((li) => `<li>${li}</li>`).join("");
+                el.innerHTML = `
+                    ${p.featured ? `<span class="featured-tag">Paling Diminati</span>` : ""}
+                    <span class="eyebrow" style="margin-bottom:4px;">${p.tag_kategori}</span>
+                    <h3 style="margin:0; font:600 1.45rem var(--serif); color:var(--green);">${p.nama}</h3>
+                    <div class="price-tag">Rp${Number(p.harga).toLocaleString("id-ID")}</div>
+                    <div class="price-sub">Bayar Lunas Sekali • Durasi ${p.durasi}</div>
+                    <ul class="benefit-list">${listItems}</ul>
+                    <a class="button ${p.featured ? "" : "button--outline"}" href="booking.html?paket=${encodeURIComponent(p.kode_paket)}">Pilih Paket Ini</a>
+                `;
+                grid.appendChild(el);
+            });
+        } catch (e) {}
+    })();
+</script>
 </body>
 </html>

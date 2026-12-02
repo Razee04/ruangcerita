@@ -32,6 +32,7 @@
     </header>
 
     <main>
+        <!-- Hero Section -->
         <section class="hero">
             <div class="container hero-grid">
                 <div>
@@ -64,30 +65,68 @@
             </div>
         </section>
 
-        <!-- Filosofi Warna Ruang Cerita -->
-        <section class="band band--white">
+        <!-- Galeri Dokumentasi Otomatis Bergulir dari Kanan ke Kiri -->
+        <section class="marquee-band">
             <div class="container">
-                <span class="eyebrow">Identitas &amp; Filosofi Warna</span>
-                <h2 class="section-title">Mengapa Ruang Cerita Hadir dengan Palet Hangat?</h2>
+                <span class="eyebrow">Cuplikan Dokumentasi Kampus</span>
+                <h2 class="section-title">Momen Nyata yang Telah Kami Abadikan</h2>
                 <p class="section-intro">
-                    Setiap warna yang kami gunakan mencerminkan semangat masa kuliah yang penuh cerita, optimisme, dan kebersamaan.
+                    Setiap sesi diabadikan dengan pencahayaan cerah dan warna hangat alami untuk merayakan pencapaian kuliahmu.
                 </p>
+            </div>
 
-                <div class="swatch-grid">
-                    <article class="swatch-card">
-                        <div class="swatch-dot" style="background:#2C4A3E;"></div>
-                        <h3>Sage Forest Green (#2C4A3E)</h3>
-                        <p>Melambangkan <strong>pertumbuhan akademik, ketenangan, dan kepercayaan (trust)</strong>. Kami menjaga setiap komitmen jadwal dan amanah dokumentasi dengan profesional.</p>
+            <div class="marquee-wrapper" aria-label="Galeri dokumentasi berjalan otomatis">
+                <div class="marquee-track">
+                    <!-- Set 1 -->
+                    <article class="marquee-card">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80" alt="Selebrasi Wisuda Unpam">
+                        <div class="marquee-card-cap"><span>Wisuda Kampus</span><strong>Senyum Toga &amp; Buket</strong></div>
                     </article>
-                    <article class="swatch-card">
-                        <div class="swatch-dot" style="background:#F9F7F2;"></div>
-                        <h3>Warm Cream Linen (#F9F7F2)</h3>
-                        <p>Terinspirasi dari <strong>lembaran album foto klasik yang bersih dan hangat</strong>, memastikan setiap ekspresi tawa mahasiswa tampil ceria, cerah, dan tanpa kesan suram.</p>
+                    <article class="marquee-card">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80" alt="Lulus Sidang Skripsi">
+                        <div class="marquee-card-cap"><span>Sidang Skripsi</span><strong>Selebrasi Lulus Sidang</strong></div>
                     </article>
-                    <article class="swatch-card">
-                        <div class="swatch-dot" style="background:#C87A4B;"></div>
-                        <h3>Terracotta Amber (#C87A4B)</h3>
-                        <p>Mewakili <strong>energi muda mahasiswa, kehangatan persahabatan, dan selebrasi kelulusan</strong> yang berkesan seumur hidup.</p>
+                    <article class="marquee-card">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Foto Bestie Kampus">
+                        <div class="marquee-card-cap"><span>Bestie Session</span><strong>Tawa Sahabat Satu Jurusan</strong></div>
+                    </article>
+                    <article class="marquee-card">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=80" alt="Foto Satu Kelas dan HIMA">
+                        <div class="marquee-card-cap"><span>Foto Angkatan</span><strong>Kompak Satu Kelas &amp; HIMA</strong></div>
+                    </article>
+                    <article class="marquee-card">
+                        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80" alt="Couple Kampus Golden Hour">
+                        <div class="marquee-card-cap"><span>Couple Kampus</span><strong>Cerita Sore di Taman Kampus</strong></div>
+                    </article>
+                    <article class="marquee-card">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Potret CV Mahasiswa">
+                        <div class="marquee-card-cap"><span>Personal Branding</span><strong>Potret Profil Magang &amp; CV</strong></div>
+                    </article>
+
+                    <!-- Duplikasi Set 2 agar animasi gulir kanan ke kiri mulus tanpa putus -->
+                    <article class="marquee-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80" alt="">
+                        <div class="marquee-card-cap"><span>Wisuda Kampus</span><strong>Senyum Toga &amp; Buket</strong></div>
+                    </article>
+                    <article class="marquee-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80" alt="">
+                        <div class="marquee-card-cap"><span>Sidang Skripsi</span><strong>Selebrasi Lulus Sidang</strong></div>
+                    </article>
+                    <article class="marquee-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="">
+                        <div class="marquee-card-cap"><span>Bestie Session</span><strong>Tawa Sahabat Satu Jurusan</strong></div>
+                    </article>
+                    <article class="marquee-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=80" alt="">
+                        <div class="marquee-card-cap"><span>Foto Angkatan</span><strong>Kompak Satu Kelas &amp; HIMA</strong></div>
+                    </article>
+                    <article class="marquee-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80" alt="">
+                        <div class="marquee-card-cap"><span>Couple Kampus</span><strong>Cerita Sore di Taman Kampus</strong></div>
+                    </article>
+                    <article class="marquee-card" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="">
+                        <div class="marquee-card-cap"><span>Personal Branding</span><strong>Potret Profil Magang &amp; CV</strong></div>
                     </article>
                 </div>
             </div>
@@ -141,7 +180,7 @@
                         <span>✓ Pembayaran Lunas 100% Aman + Garansi Refund</span>
                         <span>✓ Gratis Reschedule 1× H-1 Jika Jadwal Sidang Berubah</span>
                         <span>✓ Admin Menyapa WhatsApp Duluan Setelah Pembayaran</span>
-                        <span>✓ Kontak Aktif &amp; Portofolio Real di Instagram &amp; TikTok</span>
+                        <span>✓ Akses Unduh File Berlaku 7 Hari (Simpan Segera!)</span>
                     </div>
                 </div>
             </div>

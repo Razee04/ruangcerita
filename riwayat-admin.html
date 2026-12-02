@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Pesanan Pelanggan — Admin Ruang Cerita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hist-section { padding: 54px 0 92px; }
+        .hist-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+        .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+        .stat-card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; }
+        .stat-card span { font-size: .8rem; color: var(--muted); font-weight: 600; }
+        .stat-card strong { display: block; font: 700 1.6rem var(--serif); color: var(--green); margin-top: 4px; }
+        .table-wrap { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: .88rem; text-align: left; }
+        th { background: var(--green-soft); color: var(--green); font-weight: 700; padding: 14px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+        td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        .badge-done { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--green); color: #fff; font-size: .72rem; font-weight: 700; margin-top: 4px; }
+        .badge-proc { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--orange-soft); color: var(--orange); font-size: .72rem; font-weight: 700; margin-top: 4px; }
+        @media (max-width: 760px) { .stats-bar { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container nav-wrap">
+            <span class="brand">
+                <span class="brand-mark" aria-hidden="true">r.</span>
+                <span>admin<span>panel</span></span>
+            </span>
+            <ul class="nav-links">
+                <li><a href="admin.html">Pesanan Aktif</a></li>
+                <li><a href="riwayat-admin.html" aria-current="page">Riwayat Pesanan</a></li>
+                <li><a href="buat-akses.html">Generator Hash</a></li>
+                <li><button type="button" class="button button--outline button--nav" id="btn-logout">Keluar</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container hist-section" id="hist-main" style="display:none;">
+        <div class="hist-top">
+            <div>
+                <span class="eyebrow" id="hist-admin-email">Arsip &amp; Rekap Transaksi</span>
+                <h1 class="section-title">Riwayat Pesanan Pelanggan</h1>
+                <p class="section-intro">
+                    Rekapitulasi seluruh pemesanan sesi foto mahasiswa beserta status pengiriman hasil (masa aktif akses file <strong>7 hari</strong>).
+                </p>
+            </div>
+            <button type="button" class="button button--outline" id="btn-reload-hist">↻ Segarkan Riwayat</button>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <span>Total Seluruh Pesanan</span>
+                <strong id="stat-total-order">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Pesanan Selesai Terkirim</span>
+                <strong id="stat-selesai">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Total Pemasukan Lunas</span>
+                <strong id="stat-omzet" style="color:var(--orange);">Rp0</strong>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kode &amp; Tanggal Sesi</th>
+                        <th>Pelanggan &amp; Kontak</th>
+                        <th>Paket &amp; Lokasi</th>
+                        <th>Request Pose Wajib</th>
+                        <th>Akses Galeri &amp; GDrive (7 Hari)</th>
+                        <th>Nominal &amp; Status</th>
+                    </tr>
+                </thead>
+                <tbody id="hist-tbody">
+                    <tr><td colspan="6" style="text-align:center; padding:32px; color:var(--muted);">Memuat riwayat pesanan dari Supabase...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        const SUPABASE_URL = "https://iltrkjqzwhqfgjgayree.supabase.co";
+        const SUPABASE_ANON_KEY = "TEMPEL_ANON_PUBLIC_KEY_KAMU_DI_SINI";
+        const TOKEN_KEY = "rc_sb_admin_token";
+        const EMAIL_KEY = "rc_sb_admin_email";
+
+        const formatRp = (n) => "Rp" + Number(n || 0).toLocaleString("id-ID");
+
+        // Verifikasi token sesi Supabase Auth sebelum menampilkan data
+        async function guardAndInit() {
+            const token = sessionStorage.getItem(TOKEN_KEY);
+            if (!token) {
+                window.location.replace("admin.html");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+                    headers: {
+                        "apikey": SUPABASE_ANON_KEY,
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+                if (!res.ok) throw new Error("Sesi tidak valid");
+                const user = await res.json();
+                document.getElementById("hist-admin-email").textContent = `Admin Aktif: ${user.email}`;
+                document.getElementById("hist-main").style.display = "block";
+                await loadHistory(token);
+            } catch (err) {
+                sessionStorage.removeItem(TOKEN_KEY);
+                sessionStorage.removeItem(EMAIL_KEY);
+                window.location.replace("admin.html");
+            }
+        }
+
+        // Logout dari server Supabase & arahkan kembali ke halaman login admin.html
+        document.getElementById("btn-logout").addEventListener("click", () => {
+            const token = sessionStorage.getItem(TOKEN_KEY);
+            if (token) {
+                fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+                    method: "POST",
+                    headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": `Bearer ${token}` }
+                }).catch(() => {});
+            }
+            sessionStorage.removeItem(TOKEN_KEY);
+            sessionStorage.removeItem(EMAIL_KEY);
+            window.location.replace("admin.html");
+        });
+
+        async function loadHistory(token) {
+            const tbody = document.getElementById("hist-tbody");
+            const activeToken = token || sessionStorage.getItem(TOKEN_KEY);
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?select=*&order=created_at.desc`, {
+                    headers: {
+                        "apikey": SUPABASE_ANON_KEY,
+                        "Authorization": `Bearer ${activeToken}`
+                    }
+                });
+                if (!res.ok) throw new Error(await res.text());
+                const rows = await res.json();
+
+                document.getElementById("stat-total-order").textContent = rows.length;
+                const selesaiRows = rows.filter((r) => r.status === "SELESAI_TERKIRIM");
+                document.getElementById("stat-selesai").textContent = selesaiRows.length;
+                const totalOmzet = rows.reduce((acc, r) => acc + Number(r.harga_total || 0), 0);
+                document.getElementById("stat-omzet").textContent = formatRp(totalOmzet);
+
+                if (!rows.length) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--muted);">Belum ada riwayat pesanan tercatat.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = "";
+                rows.forEach((r) => {
+                    const parts = String(r.catatan || "").split("|| GDRIVE:");
+                    const poseReq = parts[0].trim() || "-";
+                    const gdriveUrl = parts[1] ? parts[1].trim() : "";
+                    const isDone = r.status === "SELESAI_TERKIRIM";
+
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>
+                            <strong style="color:var(--green);">${r.kode}</strong><br>
+                            <span>${r.tanggal}</span><br>
+                            <small style="color:var(--muted);">${r.jam_label || r.jam}</small>
+                        </td>
+                        <td>
+                            <strong>${r.nama}</strong><br>
+                            <span>WA: ${r.wa || "-"}</span><br>
+                            <small style="color:var(--muted);">${r.email || "Tanpa email"}</small>
+                        </td>
+                        <td>
+                            <strong>${r.paket}</strong><br>
+                            <span>${r.kategori || "-"}</span><br>
+                            <small style="color:var(--muted);">${r.lokasi || "-"}</small>
+                        </td>
+                        <td style="max-width:210px;"><em>"${poseReq}"</em></td>
+                        <td>
+                            ${isDone
+                                ? `Kode: <strong>${r.kode_galeri || "-"}</strong><br>
+                                   ${gdriveUrl ? `<a href="${gdriveUrl}" target="_blank" rel="noreferrer" style="color:var(--orange); font-weight:700;">Buka Link GDrive ↗</a>` : "<small>Link GDrive belum diisi</small>"}`
+                                : `<span style="color:var(--muted); font-size:.82rem;">Belum dikirim</span>`
+                            }
+                        </td>
+                        <td>
+                            <strong>${formatRp(r.harga_total)}</strong><br>
+                            <span class="${isDone ? "badge-done" : "badge-proc"}">${isDone ? "Selesai (Aktif 7 Hari)" : r.status}</span>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:32px; color:#b83227;">Gagal memuat riwayat dari Supabase. Cek SUPABASE_ANON_KEY.</td></tr>`;
+            }
+        }
+
+        document.getElementById("btn-reload-hist").addEventListener("click", () => loadHistory());
+        guardAndInit();
+    </script>
+</body>
+</html>
