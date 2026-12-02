@@ -1,4 +1,4 @@
-// Toggle navigasi pada layar kecil dan tutup menu setelah tautan dipilih.
+// Toggle navigasi pada layar kecil
 const menuToggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#primary-menu");
 
@@ -20,61 +20,7 @@ if (menuToggle && menu) {
     });
 }
 
-// Carousel portofolio
-const carousel = document.querySelector(".portfolio-carousel");
-
-if (carousel) {
-    const slides = [...carousel.querySelectorAll(".carousel-slide")];
-    const dotsContainer = carousel.querySelector(".carousel-dots");
-    let activeSlide = 0;
-    let autoplay;
-
-    function showSlide(index) {
-        activeSlide = (index + slides.length) % slides.length;
-        slides.forEach((slide, slideIndex) => {
-            const isActive = slideIndex === activeSlide;
-            slide.classList.toggle("is-active", isActive);
-            slide.setAttribute("aria-hidden", String(!isActive));
-            dotsContainer.children[slideIndex].setAttribute("aria-current", String(isActive));
-        });
-    }
-
-    function restartAutoplay() {
-        window.clearInterval(autoplay);
-        autoplay = window.setInterval(() => showSlide(activeSlide + 1), 3000);
-    }
-
-    slides.forEach((_, index) => {
-        const dot = document.createElement("button");
-        dot.className = "carousel-dot";
-        dot.type = "button";
-        dot.setAttribute("aria-label", `Tampilkan foto ${index + 1}`);
-        dot.setAttribute("aria-current", String(index === activeSlide));
-        dot.addEventListener("click", () => {
-            showSlide(index);
-            restartAutoplay();
-        });
-        dotsContainer.append(dot);
-    });
-
-    carousel.querySelector(".carousel-control--prev").addEventListener("click", () => {
-        showSlide(activeSlide - 1);
-        restartAutoplay();
-    });
-    carousel.querySelector(".carousel-control--next").addEventListener("click", () => {
-        showSlide(activeSlide + 1);
-        restartAutoplay();
-    });
-    carousel.addEventListener("mouseenter", () => window.clearInterval(autoplay));
-    carousel.addEventListener("mouseleave", restartAutoplay);
-    carousel.addEventListener("focusin", () => window.clearInterval(autoplay));
-    carousel.addEventListener("focusout", (event) => {
-        if (!carousel.contains(event.relatedTarget)) restartAutoplay();
-    });
-    restartAutoplay();
-}
-
-/* Login klien (tanpa database): cek kode + password, lalu arahkan ke halaman foto klien. */
+/* Login klien: cek kode + password, lalu arahkan ke halaman foto klien. */
 (function () {
     const KEY = "rc_galeri_klien";
     const form = document.getElementById("login-form");
@@ -115,25 +61,32 @@ window.GALERI_KLIEN = [
 ];
 
 /* ==========================================================================
-   Sistem Booking Jadwal & QRIS DP 50% Terhubung ke Supabase
+   Sistem Booking Jadwal Mahasiswa & Full Payment Demo (Supabase + EmailJS)
    ========================================================================== */
 (function () {
     const bookingForm = document.getElementById("booking-form");
     if (!bookingForm) return;
 
-    // GANTI 2 BARIS INI DENGAN KUNCI SUPABASE KAMU
+    // Koneksi Supabase Ruang Cerita (Tempel Anon Public Key kamu di bawah)
     const SUPABASE_URL = "https://iltrkjqzwhqfgjgayree.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_0HZrpL7lAMjKTrS6fJZfSA_KetNkLrA";
-    const WA_ADMIN = "6282220052600";
+
+    // Koneksi EmailJS untuk E-Receipt otomatis (jika pembeli mengisi email)
+    const EJS_CFG = {
+        publicKey: "MStBr23Yk6LkGsIS2",
+        serviceKey: "service_gsi0gba",
+        templateKey: "template_ka0jm8l"
+    };
+    if (window.emailjs) emailjs.init(EJS_CFG.publicKey);
 
     const PAKET_DATA = {
-        intimate: { nama: "Paket Intimate", harga: 500000, durasi: "1 Jam" },
-        storyteller: { nama: "Paket Storyteller", harga: 1000000, durasi: "2 Jam" },
-        everlasting: { nama: "Paket Everlasting", harga: 1500000, durasi: "3 Jam" }
+        solo: { nama: "Paket Solo / Sempro", harga: 150000, durasi: "45 Menit", edit: "All Files + 15 Foto Edit" },
+        bestie: { nama: "Paket Bestie / Couple", harga: 250000, durasi: "1,5 Jam", edit: "All Files + 30 Foto Edit + Reels" },
+        angkatan: { nama: "Paket Angkatan / Organisasi", harga: 450000, durasi: "2,5 Jam", edit: "All Files + 60 Foto Edit + Video" }
     };
 
     const JAM_SLOTS = [
-        { id: "07:30", label: "07.30 WIB", ket: "Sesi Pagi (Cahaya Lembut)" },
+        { id: "07:30", label: "07.30 WIB", ket: "Sesi Pagi (Cahaya Segar)" },
         { id: "10:00", label: "10.00 WIB", ket: "Sesi Menjelang Siang" },
         { id: "13:30", label: "13.30 WIB", ket: "Sesi Siang" },
         { id: "16:00", label: "16.00 WIB", ket: "Sesi Sore (Golden Hour)" }
@@ -151,6 +104,7 @@ window.GALERI_KLIEN = [
     const btnCloseModal = document.getElementById("qris-close");
 
     let selectedSlot = "";
+    let activeBooking = null;
     const formatRupiah = (angka) => "Rp" + angka.toLocaleString("id-ID");
 
     const sbHeaders = {
@@ -167,7 +121,7 @@ window.GALERI_KLIEN = [
             if (!res.ok) return [];
             return await res.json();
         } catch (err) {
-            console.error("Gagal mengambil slot dari Supabase:", err);
+            console.error("Gagal mengecek jadwal:", err);
             return [];
         }
     }
@@ -178,11 +132,17 @@ window.GALERI_KLIEN = [
             headers: { ...sbHeaders, "Prefer": "return=representation" },
             body: JSON.stringify(payload)
         });
-        if (!res.ok) {
-            const detail = await res.text();
-            throw new Error(detail);
-        }
+        if (!res.ok) throw new Error(await res.text());
         return await res.json();
+    }
+
+    async function updateBookingStatus(kode, statusBaru) {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?kode=eq.${encodeURIComponent(kode)}`, {
+            method: "PATCH",
+            headers: sbHeaders,
+            body: JSON.stringify({ status: statusBaru })
+        });
+        if (!res.ok) throw new Error(await res.text());
     }
 
     const todayStr = new Date().toISOString().split("T")[0];
@@ -198,7 +158,7 @@ window.GALERI_KLIEN = [
     async function renderSlots() {
         const tanggal = elTanggal.value;
         const paket = PAKET_DATA[elPaket.value];
-        elSlotHint.textContent = "Mengecek ketersediaan jadwal real-time...";
+        elSlotHint.textContent = "Mengecek ketersediaan jadwal fotografer...";
         elSlotGrid.innerHTML = "";
         selectedSlot = "";
 
@@ -212,7 +172,7 @@ window.GALERI_KLIEN = [
             btn.disabled = isBooked;
             btn.innerHTML = `
                 <strong>${slot.label} (${paket.durasi})</strong>
-                <span>${isBooked ? "Sudah Dibooking (Penuh)" : slot.ket}</span>
+                <span>${isBooked ? "Sudah Dibooking" : slot.ket}</span>
             `;
 
             if (!isBooked) {
@@ -226,26 +186,20 @@ window.GALERI_KLIEN = [
             elSlotGrid.appendChild(btn);
         });
 
-        elSlotHint.textContent = `Menampilkan ketersediaan fotografer untuk tanggal ${tanggal}.`;
+        elSlotHint.textContent = `Menampilkan slot tersedia pada tanggal ${tanggal}.`;
         updateSummary();
     }
 
     function updateSummary() {
         const paket = PAKET_DATA[elPaket.value];
-        const dp = paket.harga * 0.5;
-        const sisa = paket.harga - dp;
-
-        elInfoDurasi.textContent = `Durasi ${paket.durasi} / sesi`;
+        elInfoDurasi.textContent = `(${paket.durasi})`;
         document.getElementById("sum-paket-nama").textContent = paket.nama;
-        document.getElementById("sum-durasi").textContent = `Durasi sesi: ${paket.durasi}`;
+        document.getElementById("sum-durasi").textContent = `${paket.durasi} • ${paket.edit}`;
         document.getElementById("sum-kategori").textContent = elKategori.value;
         document.getElementById("sum-tanggal").textContent = elTanggal.value || "Belum dipilih";
         document.getElementById("sum-jam").textContent = selectedSlot ? `${selectedSlot} (${paket.durasi})` : "Belum dipilih";
         document.getElementById("sum-lokasi").textContent = elLokasi.value;
-
         document.getElementById("sum-harga-total").textContent = formatRupiah(paket.harga);
-        document.getElementById("sum-harga-dp").textContent = formatRupiah(dp);
-        document.getElementById("sum-harga-sisa").textContent = formatRupiah(sisa);
     }
 
     function generateQrisImage(kodeBooking, nominalText) {
@@ -257,20 +211,20 @@ window.GALERI_KLIEN = [
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.fillStyle = "#202b25";
-        ctx.font = "bold 22px sans-serif";
+        ctx.fillStyle = "#2C4A3E";
+        ctx.font = "bold 21px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("QRIS • RUANG CERITA", 200, 38);
+        ctx.fillText("QRIS DEMO • RUANG CERITA", 200, 38);
 
         ctx.font = "14px sans-serif";
-        ctx.fillStyle = "#6d756e";
-        ctx.fillText(`Kode: ${kodeBooking} | DP: ${nominalText}`, 200, 62);
+        ctx.fillStyle = "#5C6861";
+        ctx.fillText(`Kode: ${kodeBooking} | Lunas: ${nominalText}`, 200, 62);
 
         const size = 21;
         const cell = 12;
         const startX = (400 - size * cell) / 2;
         const startY = 85;
-        ctx.fillStyle = "#202b25";
+        ctx.fillStyle = "#1F2924";
 
         for (let r = 0; r < size; r++) {
             for (let c = 0; c < size; c++) {
@@ -293,12 +247,12 @@ window.GALERI_KLIEN = [
             }
         }
 
-        ctx.fillStyle = "#355847";
+        ctx.fillStyle = "#C87A4B";
         ctx.font = "bold 14px sans-serif";
-        ctx.fillText("Scan via m-Banking / E-Wallet", 200, 375);
-        ctx.fillStyle = "#6d756e";
+        ctx.fillText("Simulasi Pembayaran Penuh (100%)", 200, 375);
+        ctx.fillStyle = "#5C6861";
         ctx.font = "12px sans-serif";
-        ctx.fillText("Simpan gambar ini sebagai bukti kode bayar", 200, 398);
+        ctx.fillText("Klik 'Saya Sudah Bayar Lunas' di bawah", 200, 398);
 
         return canvas.toDataURL("image/png");
     }
@@ -320,73 +274,112 @@ window.GALERI_KLIEN = [
         const submitBtn = bookingForm.querySelector('button[type="submit"]');
         const oriBtnText = submitBtn.textContent;
         submitBtn.disabled = true;
-        submitBtn.textContent = "Menyimpan Jadwal...";
+        submitBtn.textContent = "Menyiapkan Kode Bayar...";
 
         const nama = document.getElementById("booking-nama").value.trim();
         const wa = document.getElementById("booking-wa").value.trim();
-        const emailInput = document.getElementById("booking-email");
-        const email = emailInput ? emailInput.value.trim() : "";
+        const email = document.getElementById("booking-email").value.trim();
         const catatan = document.getElementById("booking-catatan").value.trim();
 
         const paket = PAKET_DATA[elPaket.value];
-        const dp = paket.harga * 0.5;
-        const sisa = paket.harga - dp;
         const kodeBooking = "RC-" + Math.floor(1000 + Math.random() * 9000);
         const jamId = selectedSlot.split(" ")[0].replace(".", ":");
 
-        try {
-            await insertBookingToSupabase({
-                kode: kodeBooking,
-                tanggal: elTanggal.value,
-                jam: jamId,
-                jam_label: selectedSlot,
-                lokasi: elLokasi.value,
-                kategori: elKategori.value,
-                paket: paket.nama,
-                durasi: paket.durasi,
-                harga_total: paket.harga,
-                dp: dp,
-                sisa: sisa,
-                nama: nama,
-                wa: wa,
-                email: email,
-                catatan: catatan,
-                status: "MENUNGGU_DP"
-            });
+        const payload = {
+            kode: kodeBooking,
+            tanggal: elTanggal.value,
+            jam: jamId,
+            jam_label: selectedSlot,
+            lokasi: elLokasi.value,
+            kategori: elKategori.value,
+            paket: paket.nama,
+            durasi: paket.durasi,
+            harga_total: paket.harga,
+            dp: paket.harga,
+            sisa: 0,
+            nama: nama,
+            wa: wa,
+            email: email,
+            catatan: catatan,
+            status: "BELUM_BAYAR"
+        };
 
-            const qrisDataUrl = generateQrisImage(kodeBooking, formatRupiah(dp));
+        try {
+            await insertBookingToSupabase(payload);
+            activeBooking = payload;
+
+            const qrisDataUrl = generateQrisImage(kodeBooking, formatRupiah(paket.harga));
             document.getElementById("qris-img").src = qrisDataUrl;
             const dlBtn = document.getElementById("btn-download-qris");
             dlBtn.href = qrisDataUrl;
-            dlBtn.download = `QRIS-DP-${kodeBooking}.png`;
+            dlBtn.download = `QRIS-Lunas-${kodeBooking}.png`;
 
             document.getElementById("pay-kode").textContent = kodeBooking;
-            document.getElementById("pay-nominal").textContent = formatRupiah(dp);
+            document.getElementById("pay-nominal").textContent = formatRupiah(paket.harga);
 
-            const pesanWa =
-                `Halo Ruang Cerita, saya sudah melakukan booking & pembayaran DP 50% via QRIS:%0A%0A` +
-                `• Kode Booking: *${kodeBooking}*%0A` +
-                `• Nama: ${nama} (${wa})%0A` +
-                (email ? `• Email: ${email}%0A` : ``) +
-                `• Paket: ${paket.nama} (${paket.durasi})%0A` +
-                `• Momen: ${elKategori.value}%0A` +
-                `• Jadwal: ${elTanggal.value} pukul ${selectedSlot}%0A` +
-                `• Lokasi: ${elLokasi.value}%0A` +
-                `• Nominal DP (50%): *${formatRupiah(dp)}*%0A` +
-                (catatan ? `• Catatan: ${catatan}%0A` : ``) +
-                `%0ABerikut saya lampirkan bukti transfer QRIS-nya.`;
-
-            document.getElementById("btn-konfirmasi-wa").href = `https://wa.me/${WA_ADMIN}?text=${pesanWa}`;
+            // Reset tampilan modal ke tahap bayar
+            document.getElementById("step-bayar-wrap").style.display = "grid";
+            document.getElementById("receipt-success").style.display = "none";
 
             modal.classList.add("is-open");
             modal.setAttribute("aria-hidden", "false");
             await renderSlots();
         } catch (err) {
             console.error("Error simpan Supabase:", err);
-            elErr.textContent = "Gagal menyimpan pesanan ke database. Periksa URL & Anon Key Supabase.";
+            elErr.textContent = "Gagal terhubung ke database. Pastikan SUPABASE_ANON_KEY di script.js sudah diisi.";
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = oriBtnText;
+        }
+    });
+
+    // Simulasi Pembayaran Otomatis: Pembeli klik sudah bayar -> sistem langsung mencatat & kirim e-receipt (jika email diisi)
+    document.getElementById("btn-simulasi-lunas").addEventListener("click", async function () {
+        if (!activeBooking) return;
+        this.disabled = true;
+        this.textContent = "Memproses Konfirmasi Otomatis...";
+
+        try {
+            await updateBookingStatus(activeBooking.kode, "SUDAH_BAYAR_MENUNGGU_ADMIN");
+
+            // Jika pelanggan mengisi email opsional, kirim E-Receipt otomatis dari kimchioo044@gmail.com
+            let extraEmailText = "";
+            if (activeBooking.email && window.emailjs) {
+                try {
+                    await emailjs.send(EJS_CFG.serviceKey, EJS_CFG.templateKey, {
+                        from_email: "kimchioo044@gmail.com",
+                        to_email: activeBooking.email,
+                        to_name: activeBooking.nama,
+                        subject: `[Ruang Cerita] Bukti Pembayaran Lunas (${activeBooking.kode})`,
+                        message:
+                            `Halo ${activeBooking.nama},\n\n` +
+                            `Pembayaran LUNAS sebesar ${formatRupiah(activeBooking.harga_total)} untuk sesi fotografi Ruang Cerita telah kami catat!\n\n` +
+                            `• Kode Booking: ${activeBooking.kode}\n` +
+                            `• Paket: ${activeBooking.paket} (${activeBooking.durasi})\n` +
+                            `• Jadwal: ${activeBooking.tanggal} pukul ${activeBooking.jam_label}\n` +
+                            `• Lokasi: ${activeBooking.lokasi}\n\n` +
+                            `Kamu tidak perlu chat kami duluan — Admin Ruang Cerita akan segera menyapa nomor WhatsApp kamu (${activeBooking.wa}) untuk konfirmasi resmi kehadiran fotografer.\n\n` +
+                            `Terima kasih telah mempercayakan ceritamu pada kami!\nTim Ruang Cerita Photography`
+                    });
+                    extraEmailText = ` Bukti pembayaran digital juga sudah dikirim otomatis ke email ${activeBooking.email}.`;
+                } catch (e) {
+                    console.warn("Email opsional tidak terkirim:", e);
+                }
+            }
+
+            document.getElementById("rcp-nama").textContent = activeBooking.nama;
+            document.getElementById("rcp-jadwal").textContent = `${activeBooking.tanggal} pukul ${activeBooking.jam_label} (${activeBooking.lokasi})`;
+            document.getElementById("rcp-wa").textContent = activeBooking.wa;
+            document.getElementById("rcp-notif-info").innerHTML =
+                `<strong>Kamu tidak perlu chat admin duluan</strong> — Tim Ruang Cerita akan segera menyapa nomor WhatsApp <strong>${activeBooking.wa}</strong> untuk mengirimkan konfirmasi jadwal resmi.${extraEmailText}`;
+
+            document.getElementById("step-bayar-wrap").style.display = "none";
+            document.getElementById("receipt-success").style.display = "block";
+        } catch (err) {
+            alert("Gagal memperbarui status pembayaran. Coba klik lagi.");
+        } finally {
+            this.disabled = false;
+            this.textContent = "✓ Simulasi: Saya Sudah Bayar Lunas";
         }
     });
 

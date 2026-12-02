@@ -1,157 +1,180 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <!-- Informasi halaman, font, stylesheet, dan JavaScript bersama. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f5f0">
-    <meta name="description" content="Jelajahi layanan fotografi dan videografi Ruang Cerita untuk pernikahan, keluarga, brand, dan acara.">
-    <title>Layanan — Ruang Cerita</title>
+    <title>Layanan &amp; Paket Harga — Ruang Cerita</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Navbar: navigasi lintas halaman dan tombol menu untuk layar kecil. -->
     <header class="site-header">
-        <nav class="container nav-wrap" aria-label="Navigasi utama">
-            <a class="brand" href="index.html" aria-label="Ruang Cerita, beranda">
+        <nav class="container nav-wrap">
+            <a class="brand" href="index.html">
                 <span class="brand-mark" aria-hidden="true">r.</span>
                 <span>ruang<span>cerita</span></span>
             </a>
-            <button
-                class="menu-toggle"
-                type="button"
-                aria-label="Buka menu"
-                aria-expanded="false"
-                aria-controls="primary-menu"
-            >☰</button>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Buka menu">☰</button>
             <ul class="nav-links" id="primary-menu">
-                <li><a href="index.html" aria-current="page">Beranda</a></li>
-                <li><a href="layanan.html">Layanan</a></li>
-                <li><a href="portofolio.html">Portofolio</a></li>
-                <li><a href="paket.html">Paket</a></li>
-                <li><a href="galeri.html">Galeri</a></li>
-                <li><a href="tentang.html">Tentang kami</a></li>
-                <li>
-                    <a class="nav-contact" href="#contact">
-                        Hubungi kami <span class="arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="layanan.html" aria-current="page">Layanan &amp; Harga</a></li>
+                <li><a href="portofolio.html">Portofolio &amp; Tentang</a></li>
+                <li><a href="galeri.html">Galeri Klien</a></li>
+                <li><a class="button button--nav" href="booking.html">Booking Sekarang</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- Daftar jasa utama yang ditawarkan oleh tim. -->
-        <section class="services">
+        <!-- Bagian 1: Jenis Layanan Kampus -->
+        <section class="band">
             <div class="container">
-                <div class="section-heading">
-                    <div>
-                        <span class="eyebrow">Apa yang kami lakukan</span>
-                        <h1 class="section-title">Cerita dalam berbagai bentuk.</h1>
-                        <p class="section-intro">
-                            Setiap momen punya caranya sendiri untuk dikenang.
-                            Kami siap membantu menemukan cara terbaik untuk ceritamu.
-                        </p>
-                    </div>
-                    <a class="button button--outline" href="#contact">
-                        Diskusi dengan kami <span class="arrow" aria-hidden="true">↗</span>
-                    </a>
-                </div>
-                <div class="services-grid">
-                    <article class="service-card">
-                        <div class="service-icon" aria-hidden="true">♡</div>
-                        <h2>Wedding &amp; Engagement</h2>
-                        <p>
-                            Dari janji sederhana hingga pesta penuh tawa, kami menangkap
-                            momen-momen yang membuat harimu terasa istimewa.
-                        </p>
+                <span class="eyebrow">Khusus Area Kampus Unpam</span>
+                <h1 class="section-title">Layanan Fotografi Mahasiswa</h1>
+                <p class="section-intro">
+                    Kami melayani sesi pemotretan khusus di lingkungan kampus (Unpam Pusat Pamulang &amp; Unpam Viktor Serpong) tanpa layanan <em>wedding</em>, sehingga tim kami 100% fokus pada estetika momen kuliah yang cerah dan penuh warna.
+                </p>
+
+                <div class="grid-2">
+                    <article class="card">
+                        <img class="card-img" src="asset/layanan-sempro.jpg" alt="Sesi Foto Wisuda dan Sidang Skripsi" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80'">
+                        <div class="card-body">
+                            <span class="eyebrow" style="margin-bottom:4px;">01 • Momen Kelulusan</span>
+                            <h3>Wisuda, Sempro &amp; Sidang Skripsi</h3>
+                            <p>
+                                Abadikan momen bersejarah saat resmi menyandang gelar atau lulus sidang, baik solo maupun bersama orang tua dan keluarga. Arahan pose formal dengan toga/selempang hingga gaya ekspresif membawa buket bunga.
+                            </p>
+                            <a href="#daftar-paket" style="font-weight:700; color:var(--orange); font-size:.9rem;">Lihat Paket Solo &amp; Keluarga ↓</a>
+                        </div>
                     </article>
-                    <article class="service-card">
-                        <div class="service-icon" aria-hidden="true">⌂</div>
-                        <h2>Moment &amp; Wisuda</h2>
-                        <p>
-                            Menangkap semua moment berharga wisuda mu.
-                        </p>
+
+                    <article class="card">
+                        <img class="card-img" src="asset/layanan-bestie.jpg" alt="Sesi Foto Bestie dan Circle Mahasiswa" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80'">
+                        <div class="card-body">
+                            <span class="eyebrow" style="margin-bottom:4px;">02 • Kebersamaan Sahabat</span>
+                            <h3>Foto Bestie, Circle &amp; Couple Kampus</h3>
+                            <p>
+                                Sesi santai untuk 2–5 orang sahabat satu jurusan atau pasangan. Konsep jalan bareng, tawa candid alami, eksplorasi 2 spot kampus, serta bonus video vertikal untuk Reels/TikTok.
+                            </p>
+                            <a href="#daftar-paket" style="font-weight:700; color:var(--orange); font-size:.9rem;">Lihat Paket Bestie ↓</a>
+                        </div>
                     </article>
-                    <article class="service-card">
-                        <div class="service-icon" aria-hidden="true">✳</div>
-                        <h2>Brand &amp; Event</h2>
-                        <p>
-                            Foto dan video yang bercerita tentang brand, karya, dan acara
-                            spesialmu dengan karakter yang kuat.
-                        </p>
+
+                    <article class="card">
+                        <img class="card-img" src="asset/layanan-kelas.jpg" alt="Foto Angkatan dan Organisasi Mahasiswa" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80'">
+                        <div class="card-body">
+                            <span class="eyebrow" style="margin-bottom:4px;">03 • Komunitas &amp; Kelas</span>
+                            <h3>Foto Kelas, HIMA &amp; Kepanitiaan UKM</h3>
+                            <p>
+                                Dokumentasi kompak satu kelas semester akhir, kabinet Himpunan Mahasiswa, atau panitia acara kampus (hingga 45 orang) lengkap dengan sesi foto per divisi.
+                            </p>
+                            <a href="#daftar-paket" style="font-weight:700; color:var(--orange); font-size:.9rem;">Lihat Paket Angkatan ↓</a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <img class="card-img" src="asset/layanan-cv.jpg" alt="Foto Profil Profesional Mahasiswa dan Magang" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80'">
+                        <div class="card-body">
+                            <span class="eyebrow" style="margin-bottom:4px;">04 • Personal Branding</span>
+                            <h3>Foto Profil CV, LinkedIn &amp; MSIB</h3>
+                            <p>
+                                Potret semi-formal berlatar arsitektur kampus yang rapi, tajam, dan ramah untuk kebutuhan melamar magang, beasiswa, maupun kerja pertama.
+                            </p>
+                            <a href="#daftar-paket" style="font-weight:700; color:var(--orange); font-size:.9rem;">Lihat Paket Solo ↓</a>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Penjelasan singkat tentang alur kerja jasa. -->
-        <section class="container about">
-            <div class="about-copy">
-                <span class="eyebrow">Cara kerja kami</span>
-                <h2 class="section-title">Nyaman dari awal sampai akhir.</h2>
-                <p>
-                    Kami mulai dengan mendengarkan ceritamu, lalu merancang sesi yang
-                    terasa natural. Saat hari H, tim kami bekerja dengan tenang agar
-                    kamu bisa menikmati momen, bukan sibuk berpose.
+        <!-- Bagian 2: Paket & Harga Mahasiswa -->
+        <section class="band band--white" id="daftar-paket">
+            <div class="container">
+                <span class="eyebrow">Harga Ramah Kantong Mahasiswa</span>
+                <h2 class="section-title">Pilih Paket &amp; Benefit Sesi</h2>
+                <p class="section-intro">
+                    Pembayaran dilakukan <strong>Lunas 100% (Full Payment)</strong> saat booking agar jadwal fotografer langsung terkunci eksklusif tanpa perlu repot memikirkan tagihan susulan.
                 </p>
-                <p>
-                    Setelah sesi selesai, setiap foto dipilih dan diedit dengan cermat
-                    sebelum dikirim melalui galeri online pribadi.
-                </p>
-                <a class="button" href="paket.html">
-                    Lihat pilihan paket <span class="arrow" aria-hidden="true">↗</span>
-                </a>
-            </div>
-            <div class="about-photo">
-                <img
-                    src="asset/wisuda-gokil.jpeg"
-                    alt="Fotografer mengabadikan momen pasangan"
-                    loading="lazy"
-                >
+
+                <div class="grid-3">
+                    <article class="price-card">
+                        <span class="eyebrow" style="margin-bottom:4px;">Paket Personal</span>
+                        <h3 style="margin:0; font:600 1.45rem var(--serif); color:var(--green);">Solo / Sempro</h3>
+                        <div class="price-tag">Rp150.000</div>
+                        <div class="price-sub">Bayar Lunas Sekali • Durasi 45 Menit</div>
+                        <ul class="benefit-list">
+                            <li><strong>1 Orang</strong> (Wisuda, Sempro, Sidang, atau Foto CV)</li>
+                            <li>1 Spot pilihan di area Unpam Pusat / Viktor</li>
+                            <li><strong>Semua file asli (All Files)</strong> dikirim via Google Drive</li>
+                            <li><strong>15 foto terbaik</strong> diseleksi &amp; di-edit warna cerah alami</li>
+                            <li>Pengarah gaya (<em>pose director</em>) selama sesi</li>
+                            <li>Gratis 1× reschedule H-1 jika jadwal sidang berubah</li>
+                        </ul>
+                        <a class="button button--outline" href="booking.html?paket=solo">Pilih Paket Solo</a>
+                    </article>
+
+                    <article class="price-card price-card--featured">
+                        <span class="featured-tag">Paling Diminati</span>
+                        <span class="eyebrow" style="margin-bottom:4px;">Paket Sahabat / Keluarga</span>
+                        <h3 style="margin:0; font:600 1.45rem var(--serif); color:var(--green);">Bestie / Couple</h3>
+                        <div class="price-tag">Rp250.000</div>
+                        <div class="price-sub">Bayar Lunas Sekali • Durasi 1,5 Jam (Patungan Rp50rb–Rp125rb/org)</div>
+                        <ul class="benefit-list">
+                            <li><strong>2–5 Orang</strong> (Wisuda + Keluarga, Bestie, atau Couple)</li>
+                            <li>Eksplorasi hingga <strong>2 Spot</strong> area kampus</li>
+                            <li><strong>Semua file asli (All Files)</strong> dikirim via Google Drive</li>
+                            <li><strong>30 foto terbaik</strong> diseleksi &amp; di-edit warna cerah alami</li>
+                            <li><strong>Bonus 1 Video Reels / TikTok</strong> (durasi 15–30 detik)</li>
+                            <li>Gratis 1× reschedule H-1 &amp; garansi tepat waktu</li>
+                        </ul>
+                        <a class="button" href="booking.html?paket=bestie">Pilih Paket Bestie</a>
+                    </article>
+
+                    <article class="price-card">
+                        <span class="eyebrow" style="margin-bottom:4px;">Paket Rombongan</span>
+                        <h3 style="margin:0; font:600 1.45rem var(--serif); color:var(--green);">Angkatan / Organisasi</h3>
+                        <div class="price-tag">Rp450.000</div>
+                        <div class="price-sub">Bayar Lunas Sekali • Durasi 2,5 Jam (Hemat Patungan Sekelas)</div>
+                        <ul class="benefit-list">
+                            <li><strong>Hingga 45 Orang</strong> (Foto Kelas, HIMA, UKM, Panitia)</li>
+                            <li>Area kampus fleksibel + foto per divisi/kelompok kecil</li>
+                            <li><strong>Semua file asli (All Files)</strong> dikirim via Google Drive</li>
+                            <li><strong>60 foto terbaik</strong> diseleksi &amp; di-edit profesional</li>
+                            <li><strong>Bonus 1 Video Kompilasi</strong> dokumenter pendek (1 menit)</li>
+                            <li>Prioritas pengiriman file mentah maks. 1×24 jam</li>
+                        </ul>
+                        <a class="button button--outline" href="booking.html?paket=angkatan">Pilih Paket Angkatan</a>
+                    </article>
+                </div>
+
+                <!-- Jaminan All Files & Kepercayaan Pembayaran Lunas -->
+                <div class="trust-banner">
+                    <div>
+                        <span class="eyebrow" style="margin-bottom:4px;">Transparansi Hasil &amp; Jaminan Kepercayaan</span>
+                        <h3>Semua Jepretan Tetap Diberikan + Seleksi Foto Terbaik untuk Diedit</h3>
+                        <p>
+                            Seluruh file mentah (<em>All Files</em>) tetap kamu dapatkan 100% melalui Google Drive maks. 1×24 jam setelah pemotretan. Setelah itu, fotografer kami menyeleksi foto-foto terbaikmu untuk masuk proses <em>editing</em> warna cerah dan hangat.
+                        </p>
+                    </div>
+                    <div class="trust-points">
+                        <span>🛡️ Garansi 100% Refund jika fotografer batal/telat &gt;30 menit</span>
+                        <span>📅 Gratis Reschedule H-1 jika jadwal sidang/wisuda mundur</span>
+                        <span>💬 Setelah bayar, Admin WA kamu duluan untuk konfirmasi jadwal</span>
+                        <span>🎨 100% hasil foto berwarna cerah &amp; ceria (tanpa foto B&amp;W)</span>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer: tautan ke halaman lain dan informasi kontak. -->
-    <footer class="site-footer" id="contact">
-        <div class="container">
-            <div class="footer-main">
-                <div class="footer-brand">
-                    <a class="brand" href="index.html">
-                        <span class="brand-mark" aria-hidden="true">r.</span>
-                        <span>ruang<span>cerita</span></span>
-                    </a>
-                    <p>
-                        Foto dan video yang mengubah momen menjadi cerita yang ingin
-                        kamu simpan selamanya.
-                    </p>
-                </div>
-                <div class="footer-right">
-                    <div class="footer-col">
-                        <h2>Jelajahi</h2>
-                        <a href="layanan.html">Layanan</a>
-                        <a href="portofolio.html">Portofolio</a>
-                        <a href="paket.html">Paket</a>
-                        <a href="tentang.html">Tentang kami</a>
-                    </div>
-                    <div class="footer-col">
-                        <h2>Kontak</h2>
-                        <a href="mailto:ruangcerita@gmail.com">ruangcerita@gmail.com</a>
-                        <a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
-                        <p>Tangerang Selatan, Indonesia</p>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>© 2026 Ruang Cerita. Dibuat dengan sepenuh hati.</span>
-                <span>Semua cerita punya tempat di sini ♡</span>
-            </div>
+    <footer class="site-footer">
+        <div class="container footer-bottom" style="padding-top:0;">
+            <span>&copy; 2026 Ruang Cerita Photography — Layanan &amp; Paket Mahasiswa Unpam.</span>
+            <a href="https://wa.me/6281234567890?text=Halo%20Ruang%20Cerita%2C%20saya%20mau%20tanya%20paket%20foto" target="_blank" rel="noreferrer" style="color:#fff; font-weight:600;">Tanya Admin via WhatsApp (+62 812-3456-7890) ↗</a>
         </div>
     </footer>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -3,272 +3,303 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f5f0">
-    <meta name="description" content="Booking jadwal sesi foto kawasan Unpam dan pembayaran DP 50% via QRIS — Ruang Cerita.">
-    <title>Booking Jadwal &amp; Pembayaran DP — Ruang Cerita</title>
+    <title>Booking Jadwal &amp; Pembayaran — Ruang Cerita</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        .book-section { padding: 60px 0 88px; }
+        .book-grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: 32px; align-items: start; margin-top: 32px; }
+        .book-box { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 30px; }
+        .book-box h2 { margin: 0 0 18px; font: 600 1.45rem var(--serif); color: var(--green); }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .slot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+        .slot-btn {
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--paper);
+            text-align: left;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: var(--sans);
+        }
+        .slot-btn strong { display: block; font-size: .9rem; color: var(--green); }
+        .slot-btn span { font-size: .78rem; color: var(--muted); }
+        .slot-btn:hover:not(:disabled) { border-color: var(--green); background: var(--green-soft); }
+        .slot-btn.is-selected { border: 2px solid var(--green); background: var(--green-soft); }
+        .slot-btn:disabled { opacity: .48; cursor: not-allowed; background: #eee; }
+
+        .sum-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 28px; position: sticky; top: 96px; }
+        .sum-card h3 { margin: 0 0 16px; font: 600 1.35rem var(--serif); color: var(--green); }
+        .sum-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+        .sum-row span:first-child { color: var(--muted); }
+        .sum-row strong { color: var(--ink); text-align: right; }
+        .sum-total { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--green); }
+        .sum-total span { font-weight: 700; color: var(--green); }
+        .sum-total strong { font: 700 1.55rem var(--serif); color: var(--orange); }
+
+        .guarantee-mini {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: var(--green-soft);
+            font-size: .82rem;
+            color: var(--green);
+            display: grid;
+            gap: 6px;
+        }
+
+        /* Modal QRIS Demo */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(31, 41, 36, .68);
+            backdrop-filter: blur(4px);
+            padding: 20px;
+            overflow-y: auto;
+            place-items: center;
+        }
+        .modal-backdrop.is-open { display: grid; }
+        .modal-card {
+            background: var(--white);
+            border-radius: 14px;
+            max-width: 460px;
+            width: 100%;
+            padding: 28px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0,0,0,.22);
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: var(--paper);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        .demo-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--orange-soft);
+            color: var(--orange);
+            font-size: .74rem;
+            font-weight: 700;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .qris-box { margin: 14px auto; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; max-width: 260px; }
+        .qris-box img { margin-inline: auto; border-radius: 6px; }
+        .receipt-box {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 10px;
+            background: var(--green-soft);
+            border: 1px solid #bfd3c9;
+            text-align: left;
+            font-size: .86rem;
+            color: var(--green);
+        }
+
+        @media (max-width: 860px) {
+            .book-grid, .row-2 { grid-template-columns: 1fr; }
+            .sum-card { position: static; }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navbar -->
     <header class="site-header">
-        <nav class="container nav-wrap" aria-label="Navigasi utama">
-            <a class="brand" href="index.html" aria-label="Ruang Cerita, beranda">
+        <nav class="container nav-wrap">
+            <a class="brand" href="index.html">
                 <span class="brand-mark" aria-hidden="true">r.</span>
                 <span>ruang<span>cerita</span></span>
             </a>
-            <button
-                class="menu-toggle"
-                type="button"
-                aria-label="Buka menu"
-                aria-expanded="false"
-                aria-controls="primary-menu"
-            >☰</button>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Buka menu">☰</button>
             <ul class="nav-links" id="primary-menu">
                 <li><a href="index.html">Beranda</a></li>
-                <li><a href="layanan.html">Layanan</a></li>
-                <li><a href="portofolio.html">Portofolio</a></li>
-                <li><a href="paket.html">Paket</a></li>
-                <li><a href="booking.html" aria-current="page">Booking</a></li>
-                <li><a href="galeri.html">Galeri</a></li>
-                <li><a href="tentang.html">Tentang kami</a></li>
-                <li>
-                    <a class="nav-contact" href="#contact">
-                        Hubungi kami <span class="arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
+                <li><a href="layanan.html">Layanan &amp; Harga</a></li>
+                <li><a href="portofolio.html">Portofolio &amp; Tentang</a></li>
+                <li><a href="galeri.html">Galeri Klien</a></li>
+                <li><a class="button button--nav" href="booking.html" aria-current="page">Booking Sekarang</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
-        <section class="booking-section">
-            <div class="container">
-                <div class="booking-heading">
-                    <span class="eyebrow">Reservasi Sesi Foto Kawasan Unpam</span>
-                    <h1 class="section-title">Kunci jadwal &amp; momenmu.</h1>
-                    <p class="section-intro">
-                        Pilih paket, tentukan tanggal dan jam sesi yang masih tersedia, lalu selesaikan pembayaran DP 50% melalui QRIS.
-                    </p>
+    <main class="container book-section">
+        <span class="eyebrow">Reservasi Jadwal Kampus</span>
+        <h1 class="section-title">Booking Sesi Foto Ruang Cerita</h1>
+        <p class="section-intro">
+            Pilih paket mahasiswa, tentukan tanggal &amp; jam pemotretan di area kampus Unpam, lalu selesaikan pembayaran penuh (100%) melalui QRIS Demo. Setelah terkonfirmasi, <strong>Admin Ruang Cerita yang akan menyapa WhatsApp kamu duluan</strong>.
+        </p>
+
+        <div class="book-grid">
+            <!-- Form Pemesanan -->
+            <form class="book-box" id="booking-form">
+                <h2>1. Detail Sesi &amp; Jadwal Kampus</h2>
+
+                <div class="row-2">
+                    <div class="field">
+                        <label for="booking-paket">Pilih Paket Mahasiswa</label>
+                        <select id="booking-paket" required>
+                            <option value="solo">Paket Solo / Sempro — Rp150.000 (45 Menit)</option>
+                            <option value="bestie" selected>Paket Bestie / Couple — Rp250.000 (1,5 Jam)</option>
+                            <option value="angkatan">Paket Angkatan / Organisasi — Rp450.000 (2,5 Jam)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="booking-kategori">Jenis Momen Kampus</label>
+                        <select id="booking-kategori" required>
+                            <option value="Wisuda Kampus">Wisuda Kampus</option>
+                            <option value="Sempro / Sidang Skripsi">Sempro / Sidang Skripsi</option>
+                            <option value="Bestie / Circle Mahasiswa">Bestie / Circle Mahasiswa</option>
+                            <option value="Couple Kampus">Couple Kampus</option>
+                            <option value="Foto Kelas / HIMA / UKM">Foto Kelas / HIMA / UKM</option>
+                            <option value="Foto Profil CV / LinkedIn">Foto Profil CV / LinkedIn</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="booking-layout">
-                    <!-- Kolom Kiri: Form Pemilihan Paket & Jadwal -->
-                    <form class="booking-form" id="booking-form">
-                        <div class="booking-step">
-                            <span class="step-badge">Langkah 1</span>
-                            <h2>Pilih Paket &amp; Kategori Momen</h2>
-
-                            <div class="field-row">
-                                <div class="field">
-                                    <label for="booking-paket">Paket Foto</label>
-                                    <select id="booking-paket" name="paket" required>
-                                        <option value="intimate">Intimate — Rp500.000 (Durasi 1 Jam)</option>
-                                        <option value="storyteller" selected>Storyteller — Rp1.000.000 (Durasi 2 Jam)</option>
-                                        <option value="everlasting">Everlasting — Rp1.500.000 (Durasi 3 Jam)</option>
-                                    </select>
-                                </div>
-
-                                <div class="field">
-                                    <label for="booking-kategori">Jenis Acara / Momen</label>
-                                    <select id="booking-kategori" name="kategori" required>
-                                        <option value="Wisuda Unpam">Wisuda Unpam</option>
-                                        <option value="Acara Kampus / Organisasi">Acara Kampus / Organisasi</option>
-                                        <option value="Foto Grup / Angkatan">Foto Grup / Angkatan</option>
-                                        <option value="Sewa Momen Khusus (Personal/Couple)">Sewa Momen Khusus (Personal/Couple)</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="booking-step">
-                            <span class="step-badge">Langkah 2</span>
-                            <h2>Jadwal &amp; Lokasi Pemotretan</h2>
-
-                            <div class="field-row">
-                                <div class="field">
-                                    <label for="booking-tanggal">Tanggal Sesi</label>
-                                    <input type="date" id="booking-tanggal" name="tanggal" required>
-                                </div>
-
-                                <div class="field">
-                                    <label for="booking-lokasi">Area Kampus / Lokasi</label>
-                                    <select id="booking-lokasi" name="lokasi" required>
-                                        <option value="Unpam Pusat (Pamulang)">Unpam Pusat (Pamulang)</option>
-                                        <option value="Unpam Viktor (Serpong)">Unpam Viktor (Serpong)</option>
-                                        <option value="Unpam Witana Harja">Unpam Witana Harja</option>
-                                        <option value="Area Outdoor Sekitar Pamulang / Tangsel">Area Outdoor Sekitar Pamulang / Tangsel</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="field">
-                                <label>Pilih Jam Mulai Sesi (<span id="info-durasi">Durasi 2 Jam / sesi</span>)</label>
-                                <div class="slot-grid" id="slot-grid" role="radiogroup" aria-label="Slot jam tersedia">
-                                    <!-- Diisi otomatis oleh script.js -->
-                                </div>
-                                <small class="slot-hint" id="slot-hint">Pilih tanggal terlebih dahulu untuk mengecek ketersediaan fotografer.</small>
-                            </div>
-                        </div>
-
-                        <div class="booking-step">
-                            <span class="step-badge">Langkah 3</span>
-                            <h2>Data Pemesan</h2>
-
-                            <div class="field-row">
-                                <div class="field">
-                                    <label for="booking-nama">Nama Lengkap</label>
-                                    <input type="text" id="booking-nama" name="nama" placeholder="Contoh: Rahma Agustin" required>
-                                </div>
-                                <div class="field">
-                                    <label for="booking-wa">Nomor WhatsApp</label>
-                                    <input type="tel" id="booking-wa" name="wa" placeholder="Contoh: 081234567890" required>
-                                </div>
-                            </div>
-
-                            <div class="field-row" style="margin-top:16px;">
-                                <div class="field">
-                                    <label for="booking-email">Alamat Email (Untuk Kode Klaim Foto)</label>
-                                    <input type="email" id="booking-email" name="email" placeholder="Contoh: rahma@email.com" required>
-                                </div>
-                                <div class="field">
-                                    <label for="booking-catatan">Catatan Tambahan (Opsional)</label>
-                                    <input type="text" id="booking-catatan" name="catatan" placeholder="Misal: Titik kumpul di gerbang utama">
-                                </div>
-                            </div>
-
-                            <div class="field">
-                                <label for="booking-catatan">Catatan Tambahan (Opsional)</label>
-                                <input type="text" id="booking-catatan" name="catatan" placeholder="Misal: Titik kumpul di depan gerbang utama / gedung A">
-                            </div>
-                        </div>
-
-                        <p class="err" id="booking-error" role="alert"></p>
-
-                        <button type="submit" class="button booking-submit">
-                            Lanjut ke Pembayaran DP 50% <span class="arrow" aria-hidden="true">↗</span>
-                        </button>
-                    </form>
-
-                    <!-- Kolom Kanan: Ringkasan Pesanan & Hitungan DP -->
-                    <aside class="booking-summary" aria-label="Ringkasan pemesanan">
-                        <span class="package-name">Ringkasan Booking</span>
-                        <h2 id="sum-paket-nama">Paket Storyteller</h2>
-                        <p class="sum-sub" id="sum-durasi">Durasi sesi: 2 Jam</p>
-
-                        <dl class="sum-list">
-                            <div>
-                                <dt>Kategori</dt>
-                                <dd id="sum-kategori">Wisuda Unpam</dd>
-                            </div>
-                            <div>
-                                <dt>Tanggal</dt>
-                                <dd id="sum-tanggal">Belum dipilih</dd>
-                            </div>
-                            <div>
-                                <dt>Jam Sesi</dt>
-                                <dd id="sum-jam">Belum dipilih</dd>
-                            </div>
-                            <div>
-                                <dt>Lokasi</dt>
-                                <dd id="sum-lokasi">Unpam Pusat (Pamulang)</dd>
-                            </div>
-                        </dl>
-
-                        <div class="sum-total-box">
-                            <div class="sum-row">
-                                <span>Harga Total Paket</span>
-                                <strong id="sum-harga-total">Rp1.000.000</strong>
-                            </div>
-                            <div class="sum-row sum-row--dp">
-                                <span>Wajib DP (50%)</span>
-                                <strong id="sum-harga-dp">Rp500.000</strong>
-                            </div>
-                            <div class="sum-row sum-row--sisa">
-                                <span>Sisa Pelunasan (Hari-H)</span>
-                                <span id="sum-harga-sisa">Rp500.000</span>
-                            </div>
-                        </div>
-
-                        <p class="sum-note">
-                            Jadwal akan dikunci setelah pembayaran DP 50% via QRIS dikonfirmasi.
-                        </p>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <!-- Panel / Modal Pembayaran QRIS (Muncul setelah form disubmit) -->
-        <div class="qris-modal" id="qris-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qris-title">
-            <div class="qris-dialog">
-                <button type="button" class="qris-close" id="qris-close" aria-label="Tutup jendela pembayaran">×</button>
-                <span class="eyebrow">Pembayaran DP 50%</span>
-                <h2 id="qris-title">Scan atau Unduh QRIS</h2>
-                <p class="qris-subtitle">
-                    Kode Booking: <strong id="pay-kode">RC-0000</strong> • Nominal DP: <strong id="pay-nominal">Rp500.000</strong>
-                </p>
-
-                <div class="qris-image-wrap">
-                    <!-- Jika sudah punya foto QRIS asli, ganti src-nya ke "asset/qris-ruangcerita.jpg" dan hapus script generator canvas -->
-                    <img id="qris-img" alt="Kode QRIS Pembayaran DP Ruang Cerita" width="260" height="260">
-                    <span class="qris-merchant">RUANG CERITA PHOTOGRAPHY • UNPAM</span>
+                <div class="row-2">
+                    <div class="field">
+                        <label for="booking-tanggal">Tanggal Pemotretan</label>
+                        <input type="date" id="booking-tanggal" required>
+                    </div>
+                    <div class="field">
+                        <label for="booking-lokasi">Area Kampus Unpam</label>
+                        <select id="booking-lokasi" required>
+                            <option value="Unpam Pusat (Pamulang)">Unpam Pusat (Pamulang)</option>
+                            <option value="Unpam Viktor (Serpong)">Unpam Viktor (Serpong)</option>
+                            <option value="Spot Sekitar Kampus Unpam">Spot Sekitar Kampus Unpam</option>
+                        </select>
+                    </div>
                 </div>
 
-                <p class="qris-instruction">
-                    Silakan <strong>screenshot layar ini</strong> atau klik tombol <strong>Unduh Gambar QRIS</strong> di bawah, lalu bayar melalui m-Banking / e-Wallet (GoPay, OVO, DANA, ShopeePay, QRIS Bank).
-                </p>
-
-                <div class="qris-actions">
-                    <a id="btn-download-qris" class="button button--outline" href="#" download="QRIS-DP-RuangCerita.png">
-                        Unduh Gambar QRIS ↓
-                    </a>
-                    <a id="btn-konfirmasi-wa" class="button" href="#" target="_blank" rel="noreferrer">
-                        Konfirmasi Pembayaran via WA ↗
-                    </a>
+                <div class="field">
+                    <label>Pilih Jam Sesi Tersedia <span id="info-durasi" style="color:var(--orange); font-weight:700;"></span></label>
+                    <div class="slot-grid" id="slot-grid"></div>
+                    <small id="slot-hint" style="color:var(--muted); font-size:.8rem; margin-top:4px;"></small>
                 </div>
-            </div>
+
+                <h2 style="margin-top:28px;">2. Data Kontak Pemesan</h2>
+                <div class="row-2">
+                    <div class="field">
+                        <label for="booking-nama">Nama Lengkap / PJ Kelas *</label>
+                        <input type="text" id="booking-nama" placeholder="Contoh: Rahma Agustin" required>
+                    </div>
+                    <div class="field">
+                        <label for="booking-wa">Nomor WhatsApp Aktif * (Admin akan chat ke nomor ini)</label>
+                        <input type="tel" id="booking-wa" placeholder="Contoh: 081234567890" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="booking-email">Email Aktif <span style="color:var(--muted); font-weight:400;">(Opsional — isi jika ingin menerima bukti bayar otomatis via email)</span></label>
+                    <input type="email" id="booking-email" placeholder="Contoh: nama@gmail.com (boleh dikosongkan)">
+                </div>
+
+                <div class="field">
+                    <label for="booking-catatan">Catatan / Request Gaya (Opsional)</label>
+                    <textarea id="booking-catatan" rows="2" placeholder="Misal: Bawa buket bunga & toga, atau titik kumpul di depan gedung A"></textarea>
+                </div>
+
+                <p id="booking-error" style="color:#b83227; font-size:.88rem; font-weight:600; margin:0 0 12px;"></p>
+
+                <button type="submit" class="button" style="width:100%;">
+                    Lanjut ke Pembayaran QRIS (Lunas 100%) →
+                </button>
+            </form>
+
+            <!-- Ringkasan Pesanan & Jaminan Kepercayaan -->
+            <aside class="sum-card">
+                <h3>Ringkasan Pesanan</h3>
+                <div class="sum-row">
+                    <span>Paket Dipilih</span>
+                    <strong id="sum-paket-nama">Paket Bestie / Couple</strong>
+                </div>
+                <div class="sum-row">
+                    <span>Durasi &amp; Kuota Edit</span>
+                    <strong id="sum-durasi">1,5 Jam • All Files + 30 Edit</strong>
+                </div>
+                <div class="sum-row">
+                    <span>Jenis Momen</span>
+                    <strong id="sum-kategori">Wisuda Kampus</strong>
+                </div>
+                <div class="sum-row">
+                    <span>Tanggal</span>
+                    <strong id="sum-tanggal">-</strong>
+                </div>
+                <div class="sum-row">
+                    <span>Jam Sesi</span>
+                    <strong id="sum-jam">Belum dipilih</strong>
+                </div>
+                <div class="sum-row">
+                    <span>Lokasi Kampus</span>
+                    <strong id="sum-lokasi">Unpam Pusat (Pamulang)</strong>
+                </div>
+
+                <div class="sum-total">
+                    <span>Total Bayar Lunas (100%)</span>
+                    <strong id="sum-harga-total">Rp250.000</strong>
+                </div>
+
+                <div class="guarantee-mini">
+                    <strong>🛡️ Jaminan Pembayaran Penuh Ruang Cerita:</strong>
+                    <span>• 100% semua file mentah (<em>All Files</em>) diberikan via GDrive.</span>
+                    <span>• Gratis 1× reschedule H-1 jika jadwal sidang/wisuda berubah.</span>
+                    <span>• Garansi 100% refund jika fotografer batal/telat &gt;30 menit.</span>
+                    <span>• Setelah bayar, Admin WA kamu duluan maks. 15 menit.</span>
+                </div>
+            </aside>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer" id="contact">
-        <div class="container">
-            <div class="footer-main">
-                <div class="footer-brand">
-                    <a class="brand" href="index.html">
-                        <span class="brand-mark" aria-hidden="true">r.</span>
-                        <span>ruang<span>cerita</span></span>
-                    </a>
-                    <p>
-                        Foto dan video yang mengubah momen menjadi cerita yang ingin
-                        kamu simpan selamanya.
-                    </p>
-                </div>
-                <div class="footer-right">
-                    <div class="footer-col">
-                        <h2>Jelajahi</h2>
-                        <a href="layanan.html">Layanan</a>
-                        <a href="portofolio.html">Portofolio</a>
-                        <a href="paket.html">Paket</a>
-                        <a href="booking.html">Booking</a>
-                        <a href="tentang.html">Tentang kami</a>
-                    </div>
-                    <div class="footer-col">
-                        <h2>Kontak</h2>
-                        <a href="mailto:ruangcerita@gmail.com">ruangcerita@gmail.com</a>
-                        <a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
-                        <p>Tangerang Selatan, Indonesia</p>
-                    </div>
-                </div>
+    <!-- Modal Pembayaran QRIS Demo + Simulasi Konfirmasi Otomatis -->
+    <div class="modal-backdrop" id="qris-modal" aria-hidden="true">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="qris-close" aria-label="Tutup">×</button>
+            <span class="demo-tag">Mode Simulasi Pembayaran (Demo)</span>
+            <h3 style="margin:0 0 6px; font:600 1.45rem var(--serif); color:var(--green);">Scan QRIS Ruang Cerita</h3>
+            <p style="margin:0; font-size:.86rem; color:var(--muted);">
+                Kode Booking: <strong id="pay-kode" style="color:var(--green);">RC-0000</strong> • Nominal Lunas: <strong id="pay-nominal" style="color:var(--orange);">Rp250.000</strong>
+            </p>
+
+            <div class="qris-box">
+                <img id="qris-img" src="" alt="Kode QRIS Pembayaran Ruang Cerita">
             </div>
-            <div class="footer-bottom">
-                <span>© 2026 Ruang Cerita. Dibuat dengan sepenuh hati.</span>
-                <span>Semua cerita punya tempat di sini ♡</span>
+
+            <div id="step-bayar-wrap" style="display:grid; gap:10px;">
+                <button type="button" class="button" id="btn-simulasi-lunas" style="width:100%;">
+                    ✓ Simulasi: Saya Sudah Bayar Lunas
+                </button>
+                <a class="button button--outline" id="btn-download-qris" href="#" download="QRIS-RuangCerita.png" style="width:100%;">
+                    Unduh Gambar QRIS (PNG)
+                </a>
+            </div>
+
+            <!-- Muncul otomatis setelah pelanggan klik tombol Simulasi Sudah Bayar -->
+            <div class="receipt-box" id="receipt-success" style="display:none;">
+                <strong style="font-size:.98rem; display:block; margin-bottom:6px;">🎉 Pembayaran Lunas Tercatat di Sistem!</strong>
+                <p style="margin:0 0 8px; line-height:1.55;">
+                    Terima kasih, <strong id="rcp-nama"></strong>! Slot jadwal kamu pada <strong id="rcp-jadwal"></strong> sudah masuk ke dashboard fotografer.
+                </p>
+                <p style="margin:0; font-size:.82rem;" id="rcp-notif-info">
+                    <strong>Kamu tidak perlu chat admin duluan</strong> — Tim Ruang Cerita akan segera menyapa nomor WhatsApp <strong id="rcp-wa"></strong> untuk mengirimkan konfirmasi jadwal resmi.
+                </p>
             </div>
         </div>
-    </footer>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
