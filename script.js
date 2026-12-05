@@ -190,6 +190,118 @@ window.GALERI_KLIEN = [
         elPaket.value = paramPaket;
     }
 
+    // =========================================================================
+    // POP-UP CARD PILIH REFERENSI GAYA POSE (Bawaan + Custom Admin Supabase)
+    // =========================================================================
+    const poseModal = document.getElementById("pose-picker-modal");
+    const btnOpenPose = document.getElementById("btn-open-pose-modal");
+    const btnClosePose = document.getElementById("btn-close-pose-modal");
+    const btnConfirmPose = document.getElementById("btn-confirm-pose");
+    const poseGrid = document.getElementById("pose-picker-grid");
+    const poseCountEl = document.getElementById("pose-selected-count");
+    const catatanInput = document.getElementById("booking-catatan");
+
+    if (poseModal && btnOpenPose && poseGrid) {
+        const DEFAULT_POSES = [
+            {
+                judul: "Selebrasi Toga & Lempar Topi",
+                deskripsi: "Pose penuh semangat sambil memegang atau melempar topi toga bersama teman satu angkatan.",
+                gambar_url: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                judul: "Walking Candid Bareng Bestie",
+                deskripsi: "Berjalan santai menyusuri koridor kampus sambil mengobrol dan tertawa natural.",
+                gambar_url: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                judul: "Pamer Map Skripsi / Selempang ACC",
+                deskripsi: "Pose bangga menunjukkan map skripsi atau selempang gelar dengan pencahayaan cerah.",
+                gambar_url: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                judul: "Duduk Santai di Tangga / Taman Kampus",
+                deskripsi: "Gaya kasual duduk rileks di area taman kampus dengan buket bunga dan senyum hangat.",
+                gambar_url: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        let selectedPoses = new Set();
+        let allPosesLoaded = false;
+
+        function updatePoseCount() {
+            poseCountEl.textContent = `${selectedPoses.size} gaya pose dipilih`;
+        }
+
+        async function loadAndRenderPoseCards() {
+            if (allPosesLoaded) return;
+            let combinedPoses = [...DEFAULT_POSES];
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/pose_referensi?select=*&order=created_at.asc`, {
+                    headers: sbHeaders
+                });
+                if (res.ok) {
+                    const adminPoses = await res.json();
+                    adminPoses.forEach((ap) => {
+                        combinedPoses.push({
+                            judul: ap.judul.replace(/^\d+\.\s*/, ""),
+                            deskripsi: ap.deskripsi,
+                            gambar_url: ap.gambar_url
+                        });
+                    });
+                }
+            } catch (e) {}
+
+            poseGrid.innerHTML = "";
+            combinedPoses.forEach((pose) => {
+                const card = document.createElement("div");
+                card.className = "pose-pick-card";
+                card.innerHTML = `
+                    <span class="pose-pick-badge">✓</span>
+                    <img src="${pose.gambar_url}" alt="${pose.judul}" onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80'">
+                    <div style="padding:14px;">
+                        <h4 style="margin:0 0 6px; font:600 1rem var(--serif); color:var(--green);">${pose.judul}</h4>
+                        <p style="margin:0; font-size:.8rem; color:var(--muted); line-height:1.45;">${pose.deskripsi}</p>
+                    </div>
+                `;
+
+                card.addEventListener("click", () => {
+                    if (selectedPoses.has(pose.judul)) {
+                        selectedPoses.delete(pose.judul);
+                        card.classList.remove("is-picked");
+                    } else {
+                        selectedPoses.add(pose.judul);
+                        card.classList.add("is-picked");
+                    }
+                    updatePoseCount();
+                });
+
+                poseGrid.appendChild(card);
+            });
+            allPosesLoaded = true;
+        }
+
+        btnOpenPose.addEventListener("click", async () => {
+            poseModal.style.display = "grid";
+            await loadAndRenderPoseCards();
+        });
+
+        btnClosePose.addEventListener("click", () => {
+            poseModal.style.display = "none";
+        });
+
+        poseModal.addEventListener("click", (e) => {
+            if (e.target === poseModal) poseModal.style.display = "none";
+        });
+
+        btnConfirmPose.addEventListener("click", () => {
+            if (selectedPoses.size > 0) {
+                const daftarGaya = [...selectedPoses].join(", ");
+                catatanInput.value = `Pilihan Katalog: ${daftarGaya}`;
+            }
+            poseModal.style.display = "none";
+        });
+    }
+
     async function renderSlots() {
         const tanggal = elTanggal.value;
         const paket = PAKET_DATA[elPaket.value];

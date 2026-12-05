@@ -213,9 +213,14 @@
                 </div>
 
                 <div class="field">
-                    <label for="booking-catatan">Request Gaya / Konsep Pose Wajib * <span style="color:var(--muted); font-weight:400;">(Lihat referensi di halaman Portofolio &amp; Pose)</span></label>
-                    <textarea id="booking-catatan" rows="2" placeholder="Wajib diisi — misal: Pose selebrasi toga &amp; buket, walking candid bareng bestie, atau pamer map skripsi ACC" required></textarea>
-                 </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                        <label for="booking-catatan" style="margin:0;">Request Gaya / Konsep Pose Wajib *</label>
+                            <button type="button" id="btn-open-pose-modal" class="button button--outline" style="min-height:34px; padding:0 14px; font-size:.8rem;">
+                            🖼️ Pilih dari Katalog Gaya Pose
+                        </button>
+                    </div>
+                        <textarea id="booking-catatan" rows="3" placeholder="Klik tombol 'Pilih dari Katalog Gaya Pose' di atas atau tulis langsung konsep gaya pose yang kamu mau..." required></textarea>
+                </div>
 
                 <p id="booking-error" style="color:#b83227; font-size:.88rem; font-weight:600; margin:0 0 12px;"></p>
 
@@ -310,6 +315,58 @@
          </div>
         </div>
     </div>
+
+    <!-- POP-UP CARD PILIH REFERENSI GAYA POSE -->
+<div id="pose-picker-modal" style="display:none; position:fixed; inset:0; background:rgba(31,41,36,.6); z-index:9999; place-items:center; padding:18px;">
+    <div style="background:#fff; max-width:860px; width:100%; max-height:88vh; border-radius:16px; border:1px solid var(--line); box-shadow:0 24px 48px rgba(0,0,0,.22); display:flex; flex-direction:column; overflow:hidden;">
+        <div style="padding:20px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--paper);">
+            <div>
+                <span class="eyebrow" style="margin:0 0 2px;">Referensi Gaya Foto Ruang Cerita</span>
+                <h3 style="margin:0; font:600 1.35rem var(--serif); color:var(--green);">Pilih Gaya Pose yang Kamu Inginkan</h3>
+            </div>
+            <button type="button" id="btn-close-pose-modal" style="border:none; background:transparent; font-size:1.5rem; cursor:pointer; color:var(--muted); padding:4px 8px;">✕</button>
+        </div>
+
+        <div style="padding:20px 24px; overflow-y:auto; flex:1;">
+            <p style="margin:0 0 16px; font-size:.88rem; color:var(--muted);">
+                Klik kartu gaya pose di bawah ini (boleh pilih lebih dari satu). Pilihanmu akan otomatis masuk ke formulir booking.
+            </p>
+            <div id="pose-picker-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:16px;">
+                <div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--muted);">Memuat referensi gaya pose...</div>
+            </div>
+        </div>
+
+        <div style="padding:16px 24px; border-top:1px solid var(--line); background:var(--paper); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <span id="pose-selected-count" style="font-size:.86rem; font-weight:600; color:var(--green);">0 gaya pose dipilih</span>
+            <button type="button" id="btn-confirm-pose" class="button" style="min-height:42px;">
+                Gunakan Gaya Terpilih ✓
+            </button>
+        </div>
+    </div>
+</div>
+<style>
+    .pose-pick-card {
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--white);
+        cursor: pointer;
+        transition: all .2s ease;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+    .pose-pick-card:hover { border-color: var(--green); transform: translateY(-2px); }
+    .pose-pick-card.is-picked { border-color: var(--orange); background: #FDF8F5; box-shadow: 0 8px 20px rgba(200,122,75,.15); }
+    .pose-pick-card img { width: 100%; height: 155px; object-fit: cover; display: block; }
+    .pose-pick-badge {
+        position: absolute; top: 10px; right: 10px;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: rgba(255,255,255,.92); border: 1.5px solid var(--line);
+        display: grid; place-items: center; font-weight: 700; font-size: .85rem; color: transparent;
+    }
+    .pose-pick-card.is-picked .pose-pick-badge { background: var(--orange); border-color: var(--orange); color: #fff; }
+</style>
 
     <script src="script.js"></script>
 </body>
