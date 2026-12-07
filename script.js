@@ -204,24 +204,29 @@ window.GALERI_KLIEN = [
     if (poseModal && btnOpenPose && poseGrid) {
         const DEFAULT_POSES = [
             {
-                judul: "Selebrasi Toga & Lempar Topi",
-                deskripsi: "Pose penuh semangat sambil memegang atau melempar topi toga bersama teman satu angkatan.",
-                gambar_url: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80"
+                judul: "Berdiri Kompak Gandeng Sahabat",
+                deskripsi: "Pose berdiri sejajar sambil menggandeng tangan sahabat dengan senyum hangat dan rapi di area kampus.",
+                gambar_url: "asset/ac6266be07f56a7783b48922077b1f79.webp"
             },
             {
-                judul: "Walking Candid Bareng Bestie",
-                deskripsi: "Berjalan santai menyusuri koridor kampus sambil mengobrol dan tertawa natural.",
-                gambar_url: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80"
+                judul: "Potret Semi-Formal Blazer (CV & Profil)",
+                deskripsi: "Pose berdiri tegap dengan tangan bertaut rapi dan senyum natural untuk kebutuhan profil CV atau LinkedIn.",
+                gambar_url: "asset/23c85ff338a8ee9ae9b3bf56f12789c0.webp"
             },
             {
-                judul: "Pamer Map Skripsi / Selempang ACC",
-                deskripsi: "Pose bangga menunjukkan map skripsi atau selempang gelar dengan pencahayaan cerah.",
-                gambar_url: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80"
+                judul: "Walking Candid Gandeng Tangan",
+                deskripsi: "Berjalan santai beriringan sambil bergandengan tangan dan tertawa lepas menyusuri area rindang kampus.",
+                gambar_url: "asset/9dc08d8c5b7287666a88f1ad1b52fc1f.webp"
             },
             {
-                judul: "Duduk Santai di Tangga / Taman Kampus",
-                deskripsi: "Gaya kasual duduk rileks di area taman kampus dengan buket bunga dan senyum hangat.",
-                gambar_url: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80"
+                judul: "Kolase Ceria & Lari Bareng",
+                deskripsi: "Rangkaian pose dinamis dari jalan santai hingga berlari ceria di halaman gedung kampus bersama sahabat.",
+                gambar_url: "asset/758369041b349345b8de7c359f349439.webp"
+            },
+            {
+                judul: "Putar Lingkaran Candid Penuh Tawa",
+                deskripsi: "Bergandengan tangan membentuk lingkaran lalu berputar bersama untuk menangkap ekspresi spontan yang hidup.",
+                gambar_url: "asset/fce157aa7c89e960eddb1f265a293d81.webp"
             }
         ];
 
@@ -257,7 +262,7 @@ window.GALERI_KLIEN = [
                 card.className = "pose-pick-card";
                 card.innerHTML = `
                     <span class="pose-pick-badge">✓</span>
-                    <img src="${pose.gambar_url}" alt="${pose.judul}" onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80'">
+                    <img src="${pose.gambar_url}" alt="${pose.judul}" onerror="this.src='asset/wisuda10.jpg'">
                     <div style="padding:14px;">
                         <h4 style="margin:0 0 6px; font:600 1rem var(--serif); color:var(--green);">${pose.judul}</h4>
                         <p style="margin:0; font-size:.8rem; color:var(--muted); line-height:1.45;">${pose.deskripsi}</p>

@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232C4A3E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='38' fill='%23FBF9F5'%3Er.%3C/text%3E%3C/svg%3E">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portofolio, Pose &amp; Tentang Kami — Ruang Cerita</title>
@@ -42,58 +41,149 @@
                     Seluruh dokumentasi di Ruang Cerita diolah dengan karakter warna hangat, cerah, dan alami—tanpa efek hitam-putih agar keceriaan setiap momen kuliah tetap terasa hidup.
                 </p>
 
-                <div class="gal-grid">
-                    <article class="gal-item">
-                        <img src="asset/porto-1.jpg" alt="Selebrasi Wisuda Ceria di Kampus" onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80'">
+                <div id="porto-filter" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;">
+                    <button type="button" class="button" data-filter="all" style="min-height:38px; padding:0 16px; font-size:.84rem;">Semua</button>
+                    <button type="button" class="button button--outline" data-filter="wisuda" style="min-height:38px; padding:0 16px; font-size:.84rem;">Wisuda / Sempro</button>
+                    <button type="button" class="button button--outline" data-filter="couple-profil" style="min-height:38px; padding:0 16px; font-size:.84rem;">Bestie / Couple / Profil</button>
+                    <button type="button" class="button button--outline" data-filter="event-himpunan" style="min-height:38px; padding:0 16px; font-size:.84rem;">Angkatan / Himpunan / Event</button>
+                </div>
+
+                <div class="gal-grid" id="gal-porto-grid">
+                    <!-- Kategori Wisuda / Sempro -->
+                    <article class="gal-item" data-kategori="wisuda">
+                        <img src="asset/wisuda10.jpg" alt="Selebrasi Wisuda Ceria di Kampus">
                         <div class="gal-cap">
-                            <span>Wisuda Kampus</span>
+                            <span>Wisuda / Sempro</span>
                             <h3>Senyum Toga &amp; Sinar Pagi</h3>
                             <p>Pengambilan cahaya pagi di koridor gedung kampus dengan tone warna hangat yang segar.</p>
                         </div>
                     </article>
 
-                    <article class="gal-item">
-                        <img src="asset/porto-2.jpg" alt="Foto Sahabat Satu Jurusan" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80'">
+                    <article class="gal-item" data-kategori="wisuda">
+                        <img src="asset/wisuda11.jpg" alt="Momen Wisuda Bersama Buket Bunga">
                         <div class="gal-cap">
-                            <span>Bestie Session</span>
-                            <h3>Tawa Lepas Satu Circle</h3>
-                            <p>Momen candid saat berjalan bersama sahabat seperjuangan setelah sidang selesai.</p>
+                            <span>Wisuda / Sempro</span>
+                            <h3>Selebrasi Selempang &amp; Buket</h3>
+                            <p>Potret penuh kebanggaan merayakan momen kelulusan di area kampus Unpam.</p>
                         </div>
                     </article>
 
-                    <article class="gal-item">
-                        <img src="asset/porto-3.jpg" alt="Foto Angkatan dan Organisasi Mahasiswa" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80'">
+                    <article class="gal-item" data-kategori="wisuda">
+                        <img src="asset/wisuda12.jpg" alt="Potret Lulus Sidang Skripsi">
                         <div class="gal-cap">
-                            <span>Foto Kelas &amp; HIMA</span>
-                            <h3>Kompak Satu Angkatan</h3>
-                            <p>Komposisi rapi namun tetap santai untuk kenang-kenangan satu kelas sebelum kelulusan.</p>
-                        </div>
-                    </article>
-
-                    <article class="gal-item">
-                        <img src="asset/porto-4.jpg" alt="Momen Lulus Sempro dan Skripsi" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80'">
-                        <div class="gal-cap">
-                            <span>Sidang Skripsi</span>
+                            <span>Wisuda / Sempro</span>
                             <h3>Resmi Menyandang Gelar</h3>
-                            <p>Potret penuh kebanggaan memegang buket bunga dan selempang gelar di halaman kampus.</p>
+                            <p>Ekspresi lega setelah menuntaskan sidang skripsi dan sempro bersama orang terdekat.</p>
                         </div>
                     </article>
 
-                    <article class="gal-item">
-                        <img src="asset/porto-5.jpg" alt="Potret Couple Kampus" onerror="this.src='https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80'">
+                    <article class="gal-item" data-kategori="wisuda">
+                        <img src="asset/wisuda13.jpg" alt="Foto Wisuda Hangat di Taman Kampus">
                         <div class="gal-cap">
-                            <span>Couple &amp; Partner</span>
+                            <span>Wisuda / Sempro</span>
+                            <h3>Cerita Hari Kelulusan</h3>
+                            <p>Komposisi natural dengan warna cerah untuk merayakan pencapaian akhir masa kuliah.</p>
+                        </div>
+                    </article>
+
+                    <article class="gal-item" data-kategori="wisuda">
+                        <img src="asset/wisuda14.jpg" alt="Sesi Wisuda Outdoor Kampus">
+                        <div class="gal-cap">
+                            <span>Wisuda / Sempro</span>
+                            <h3>Potret Klasik Berbunga</h3>
+                            <p>Arahan pose santai namun tetap elegan agar hasil foto terlihat rapi dan berkesan.</p>
+                        </div>
+                    </article>
+
+                    <article class="gal-item" data-kategori="wisuda">
+                        <img src="asset/wisuda15.jpg" alt="Dokumentasi Wisuda Mahasiswa Unpam">
+                        <div class="gal-cap">
+                            <span>Wisuda / Sempro</span>
+                            <h3>Momen Bahagia Akhir Studi</h3>
+                            <p>Hasil akhir penuh warna alami yang siap dibagikan ke keluarga maupun media sosial.</p>
+                        </div>
+                    </article>
+
+                    <!-- Kategori Bestie / Couple / Solo Profil -->
+                    <article class="gal-item" data-kategori="couple-profil">
+                        <img src="asset/couple-campus1.jpg" alt="Potret Couple Kampus">
+                        <div class="gal-cap">
+                            <span>Bestie / Couple</span>
                             <h3>Cerita Dua Semester Akhir</h3>
-                            <p>Gaya santai sore hari memanfaatkan cahaya golden hour di area taman kampus.</p>
+                            <p>Gaya santai sore hari memanfaatkan cahaya hangat di sudut favorit area kampus.</p>
                         </div>
                     </article>
 
-                    <article class="gal-item">
-                        <img src="asset/porto-6.jpg" alt="Foto Profil CV Mahasiswa" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'">
+                    <article class="gal-item" data-kategori="couple-profil">
+                        <img src="asset/couple-campus2.jpg" alt="Foto Bestie dan Circle Kampus">
                         <div class="gal-cap">
-                            <span>Personal Branding</span>
+                            <span>Bestie / Couple</span>
+                            <h3>Tawa Lepas Satu Circle</h3>
+                            <p>Momen candid saat berjalan dan berbincang santai bersama sahabat seperjuangan.</p>
+                        </div>
+                    </article>
+
+                    <article class="gal-item" data-kategori="couple-profil">
+                        <img src="asset/couple-campus3.jpg" alt="Sesi Couple dan Sahabat Kampus">
+                        <div class="gal-cap">
+                            <span>Bestie / Couple</span>
+                            <h3>Kebersamaan Tanpa Kaku</h3>
+                            <p>Arahan pose luwes yang membuat ekspresi tetap natural dan penuh kehangatan.</p>
+                        </div>
+                    </article>
+
+                    <article class="gal-item" data-kategori="couple-profil">
+                        <img src="asset/profil1.jpg" alt="Foto Profil CV Mahasiswa">
+                        <div class="gal-cap">
+                            <span>Solo Profil</span>
                             <h3>Siap Melangkah ke Dunia Kerja</h3>
                             <p>Potret semi-formal berlatar arsitektur kampus untuk kebutuhan profil LinkedIn dan CV.</p>
+                        </div>
+                    </article>
+
+                    <article class="gal-item" data-kategori="couple-profil">
+                        <img src="asset/profil2.jpg" alt="Potret Personal Branding Mahasiswa">
+                        <div class="gal-cap">
+                            <span>Solo Profil</span>
+                            <h3>Potret Profesional Magang &amp; MSIB</h3>
+                            <p>Pencahayaan bersih dan fokus tajam untuk memperkuat kesan profesional di portofolio diri.</p>
+                        </div>
+                    </article>
+
+                    <article class="gal-item" data-kategori="couple-profil">
+                        <img src="asset/profil3.jpg" alt="Foto Solo Mahasiswa Kampus">
+                        <div class="gal-cap">
+                            <span>Solo Profil</span>
+                            <h3>Karakter Rapi &amp; Natural</h3>
+                            <p>Sesi foto personal dengan arahan gaya santai untuk kebutuhan akademik maupun karier.</p>
+                        </div>
+                    </article>
+
+                    <!-- Kategori Angkatan / Himpunan / Event -->
+                    <article class="gal-item" data-kategori="event-himpunan">
+                        <img src="asset/event10.jpg" alt="Dokumentasi Event dan Kepanitiaan Kampus">
+                        <div class="gal-cap">
+                            <span>Angkatan / Event</span>
+                            <h3>Energi Panitia Acara Kampus</h3>
+                            <p>Merekam setiap detail kegiatan seminar, festival, dan acara kemahasiswaan secara menyeluruh.</p>
+                        </div>
+                    </article>
+
+                    <article class="gal-item" data-kategori="event-himpunan">
+                        <img src="asset/event11.jpg" alt="Momen Event Organisasi Mahasiswa">
+                        <div class="gal-cap">
+                            <span>Angkatan / Event</span>
+                            <h3>Keseruan Kegiatan Mahasiswa</h3>
+                            <p>Dokumentasi dinamis yang menangkap antusiasme peserta dan panitia di lokasi acara.</p>
+                        </div>
+                    </article>
+
+                    <article class="gal-item" data-kategori="event-himpunan">
+                        <img src="asset/himpunan1.jpg" alt="Foto Angkatan dan Himpunan Mahasiswa">
+                        <div class="gal-cap">
+                            <span>Himpunan / Angkatan</span>
+                            <h3>Kompak Satu Kabinet &amp; Kelas</h3>
+                            <p>Formasi grup rapi namun tetap santai untuk kenang-kenangan satu kelas dan HIMA.</p>
                         </div>
                     </article>
                 </div>
@@ -111,34 +201,42 @@
 
                 <div class="pose-grid" id="grid-ide-pose">
                     <article class="pose-card">
-                        <img src="asset/pose-lempar-toga.jpg" alt="Pose Selebrasi Toga dan Buket" onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80'">
+                        <img src="asset/ac6266be07f56a7783b48922077b1f79.webp" alt="Pose Berdiri Kompak Gandeng Sahabat">
                         <div class="pose-card-body">
-                            <h4>1. Selebrasi Toga &amp; Buket</h4>
-                            <p>Mengangkat buket bunga atau memutar tali toga sambil tertawa lepas menghadap kamera.</p>
+                            <h4>1. Berdiri Kompak Gandeng Sahabat</h4>
+                            <p>Pose berdiri sejajar sambil menggandeng tangan sahabat dengan senyum hangat dan rapi di area kampus.</p>
                         </div>
                     </article>
 
                     <article class="pose-card">
-                        <img src="asset/pose-jalan-candid.jpg" alt="Pose Walking Candid" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80'">
+                        <img src="asset/23c85ff338a8ee9ae9b3bf56f12789c0.webp" alt="Pose Semi-Formal Blazer untuk CV dan Profil">
                         <div class="pose-card-body">
-                            <h4>2. Walking Candid</h4>
-                            <p>Berjalan santai menyusuri koridor kampus sambil mengobrol alami dengan sahabat.</p>
+                            <h4>2. Potret Semi-Formal Blazer</h4>
+                            <p>Pose berdiri tegap dengan tangan bertaut rapi dan senyum natural untuk kebutuhan profil CV atau LinkedIn.</p>
                         </div>
                     </article>
 
                     <article class="pose-card">
-                        <img src="asset/pose-skripsi.jpg" alt="Pose Pamer Map Skripsi ACC" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80'">
+                        <img src="asset/9dc08d8c5b7287666a88f1ad1b52fc1f.webp" alt="Pose Walking Candid Gandeng Tangan">
                         <div class="pose-card-body">
-                            <h4>3. Pamer Map / Skripsi ACC</h4>
-                            <p>Pose ikonik memegang map biru atau sampul skripsi dengan ekspresi bangga setelah sidang.</p>
+                            <h4>3. Walking Candid Gandeng Tangan</h4>
+                            <p>Berjalan santai beriringan sambil bergandengan tangan dan tertawa lepas menyusuri area rindang kampus.</p>
                         </div>
                     </article>
 
                     <article class="pose-card">
-                        <img src="asset/pose-grup-formasi.jpg" alt="Pose Formasi Tangga dan High-Angle" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=80'">
+                        <img src="asset/758369041b349345b8de7c359f349439.webp" alt="Pose Kolase Ceria dan Lari Bareng">
                         <div class="pose-card-body">
-                            <h4>4. Formasi Tangga &amp; High-Angle</h4>
-                            <p>Foto grup dari sudut atas (<em>high-angle</em>) di tangga kampus sambil melambaikan tangan serempak.</p>
+                            <h4>4. Kolase Ceria &amp; Lari Bareng</h4>
+                            <p>Rangkaian pose dinamis dari jalan santai hingga berlari ceria di halaman gedung kampus bersama sahabat.</p>
+                        </div>
+                    </article>
+
+                    <article class="pose-card">
+                        <img src="asset/fce157aa7c89e960eddb1f265a293d81.webp" alt="Pose Putar Lingkaran Candid Penuh Tawa">
+                        <div class="pose-card-body">
+                            <h4>5. Putar Lingkaran Candid</h4>
+                            <p>Bergandengan tangan membentuk lingkaran lalu berputar bersama untuk menangkap ekspresi spontan yang hidup.</p>
                         </div>
                     </article>
                 </div>
@@ -212,7 +310,7 @@
                 const card = document.createElement("article");
                 card.className = "pose-card";
                 card.innerHTML = `
-                    <img src="${pose.gambar_url}" alt="${pose.judul}" onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80'">
+                    <img src="${pose.gambar_url}" alt="${pose.judul}" onerror="this.src='asset/wisuda10.jpg'">
                     <div class="pose-card-body">
                         <h4>${pose.judul}</h4>
                         <p>${pose.deskripsi}</p>
@@ -221,6 +319,26 @@
                 grid.appendChild(card);
             });
         } catch (e) {}
+    })();
+
+    (function () {
+        const filterWrap = document.getElementById("porto-filter");
+        const grid = document.getElementById("gal-porto-grid");
+        if (!filterWrap || !grid) return;
+
+        filterWrap.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-filter]");
+            if (!btn) return;
+            const kategori = btn.dataset.filter;
+
+            filterWrap.querySelectorAll("button[data-filter]").forEach((b) => {
+                b.classList.toggle("button--outline", b !== btn);
+            });
+
+            grid.querySelectorAll(".gal-item").forEach((item) => {
+                item.style.display = (kategori === "all" || item.dataset.kategori === kategori) ? "" : "none";
+            });
+        });
     })();
 </script>
 </body>
